@@ -1,6 +1,6 @@
 import wx
-from login_dialog import LoginDialog
-from registro_dialog import RegistroDialog
+from views.login_dialog import LoginDialog
+from views.registro_dialog import RegistroDialog
 
 class AccesoFrame(wx.Frame):
     def __init__(self):
