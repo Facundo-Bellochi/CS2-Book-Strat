@@ -1,5 +1,5 @@
 import wx
-from acceso_frame import AccesoFrame
+from views.acceso_frame import AccesoFrame
 
 class SplashFrame(wx.Frame):
     def __init__(self):
