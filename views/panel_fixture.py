@@ -1,30 +1,6 @@
 # views/panel_fixture.py
 import wx
-
-# ==============================================================================
-# COLORES
-# ==============================================================================
-COLOR_FONDO        = "#0f1923"
-COLOR_HEADER       = "#101e2c"
-COLOR_NARANJA      = "#e4641e"
-COLOR_TEXTO        = "#dce8f0"
-COLOR_SUBTEXTO     = "#7a9ab5"
-
-COLOR_COL_BG       = "#141f2d"
-COLOR_TARJETA      = "#1a2535"
-COLOR_TARJETA_ALT  = "#162030"
-
-COLOR_AVANZA       = "#1a3d1a"   # verde oscuro — clasificó
-COLOR_ELIMINA      = "#3d1a1a"   # rojo oscuro  — eliminado
-COLOR_NEUTRO       = "#1a2535"   # azul oscuro  — en curso / intermedio
-
-COLOR_TEXTO_AVANZA = "#7cfc7c"
-COLOR_TEXTO_ELIMINA= "#fc7c7c"
-COLOR_TEXTO_NEUTRO = "#dce8f0"
-
-COLOR_BORDE_AVANZA = "#2d6b2d"
-COLOR_BORDE_ELIMINA= "#6b2d2d"
-COLOR_BORDE_NEUTRO = "#2a3a50"
+from utils.tema import *
 
 # ==============================================================================
 # DATOS — reemplazar por gestor.leer_torneo() cuando llegue la API/JSON
@@ -318,6 +294,7 @@ def _get_datos_torneo():
 class PanelFixture(wx.Panel):
     def __init__(self, parent, datos=None):
         super().__init__(parent)
+        self.SetClientSize(wx.Size(800,400))
         self.SetBackgroundColour(COLOR_FONDO)
         self.datos = datos if datos is not None else _get_datos_torneo()
         self._construir_ui()

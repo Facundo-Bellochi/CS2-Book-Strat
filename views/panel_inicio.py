@@ -1,9 +1,11 @@
 import wx
+from utils.tema import *
 
 class PanelInicio(wx.Panel):
     def __init__(self, parent):
         super().__init__(parent)
-        
+        self.SetClientSize(wx.Size(800,400))
+        self.SetBackgroundColour(COLOR_FONDO)
         sizer = wx.BoxSizer(wx.VERTICAL)
         
         secciones_sizer = wx.BoxSizer(wx.HORIZONTAL)

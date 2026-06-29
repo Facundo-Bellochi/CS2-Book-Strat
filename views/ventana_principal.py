@@ -1,12 +1,17 @@
 import wx
 import os
 from views.panel_inicio import PanelInicio
-# Importamos el nuevo panel (asegurate de que la ruta de carpetas coincida con tu estructura)
 from views.panel_fixture import PanelFixture 
+from views.panel_equipos import PanelEquipos
+from views.panel_posiciones import PanelPosiciones
+
+from utils.tema import *
 
 class DialogoConfiguracion(wx.Dialog):
     def __init__(self, parent):
-        super().__init__(parent, title="Configuracion de Usuario", size=(350, 250))
+        super().__init__(parent, title="Configuracion de Usuario")
+        self.SetClientSize(wx.Size(800,400))
+        self.SetBackgroundColour(COLOR_FONDO)
         
         sizer = wx.BoxSizer(wx.VERTICAL)
         
@@ -31,9 +36,9 @@ class DialogoConfiguracion(wx.Dialog):
                 print(f"Nueva foto seleccionada: {fileDialog.GetPath()}")
 
 class VentanaPrincipal(wx.Frame):
-    def __init__(self, parent, title="CS2 Major Tracker"):
+    def __init__(self, parent, usuario, title="CS2 Major Tracker"):
         super().__init__(parent, title=title, size=(1024, 768))
-        
+        self.usuario = usuario
         self.main_sizer = wx.BoxSizer(wx.VERTICAL)
         
         self.crear_barra_navegacion()
@@ -68,6 +73,8 @@ class VentanaPrincipal(wx.Frame):
         btn_inicio.Bind(wx.EVT_BUTTON, self.mostrar_inicio)
         btn_fixture.Bind(wx.EVT_BUTTON, self.mostrar_fixture)
         btn_config.Bind(wx.EVT_BUTTON, self.abrir_configuracion)
+        btn_equipos.Bind(wx.EVT_BUTTON, self.mostrar_equipos)
+        btn_posiciones.Bind(wx.EVT_BUTTON, self.mostrar_posiciones)
         
         barra_sizer.Add(btn_inicio, 0, wx.ALL, 5)
         barra_sizer.Add(btn_fixture, 0, wx.ALL, 5)
@@ -97,7 +104,11 @@ class VentanaPrincipal(wx.Frame):
 
     def mostrar_fixture(self, event):
         self.cambiar_panel(PanelFixture)
-
+    def mostrar_equipos(self, event):
+        self.cambiar_panel(PanelEquipos)
+    def mostrar_posiciones(self, event):
+        self.cambiar_panel(PanelPosiciones)
+        
     def abrir_configuracion(self, event):
         diag = DialogoConfiguracion(self)
         diag.ShowModal()

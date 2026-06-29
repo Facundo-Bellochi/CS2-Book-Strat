@@ -1,23 +1,24 @@
 import wx
 from services.validar_login import Autentificador
+from utils.tema import *
 
 class LoginDialog(wx.Dialog):
     def __init__(self, parent):
         super().__init__(parent, title="CS2 Tracker - Iniciar Sesión")
         self.SetClientSize(wx.Size(800,400))
         panel = wx.Panel(self)
-        panel.SetBackgroundColour(wx.Colour(30, 30, 30))
+        panel.SetBackgroundColour(COLOR_FONDO)
         
         fuente_labels = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         fuente_botones = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         
         lbl_usuario = wx.StaticText(panel, label="USUARIO:")
-        lbl_usuario.SetForegroundColour(wx.Colour(200, 200, 200))
+        lbl_usuario.SetForegroundColour(COLOR_TEXTO)
         lbl_usuario.SetFont(fuente_labels)
         self.txt_usuario = wx.TextCtrl(panel, size=(180, -1))
         
         lbl_contraseña = wx.StaticText(panel, label="CONTRASEÑA:")
-        lbl_contraseña.SetForegroundColour(wx.Colour(200, 200, 200))
+        lbl_contraseña.SetForegroundColour(COLOR_TEXTO)
         lbl_contraseña.SetFont(fuente_labels)
         self.txt_contraseña = wx.TextCtrl(panel, style=wx.TE_PASSWORD, size=(180, -1))
         
@@ -28,13 +29,13 @@ class LoginDialog(wx.Dialog):
         grilla.Add(self.txt_contraseña, 0, wx.EXPAND)
         
         btn_confirmar = wx.Button(panel, label="Ingresar", size=(150, 45))
-        btn_confirmar.SetBackgroundColour(wx.Colour(235, 110, 30)) # Naranja CS2
-        btn_confirmar.SetForegroundColour(wx.WHITE)
+        btn_confirmar.SetBackgroundColour(COLOR_NARANJA)
+        btn_confirmar.SetForegroundColour(COLOR_TEXTO)
         btn_confirmar.SetFont(fuente_botones)
         
         btn_volver = wx.Button(panel, label="Volver", size=(150, 45))
-        btn_volver.SetBackgroundColour(wx.Colour(60, 60, 60))
-        btn_volver.SetForegroundColour(wx.WHITE)
+        btn_volver.SetBackgroundColour(COLOR_BOTON)
+        btn_volver.SetForegroundColour(COLOR_TEXTO)
         btn_volver.SetFont(fuente_botones)
         
         sizer_botones = wx.BoxSizer(wx.HORIZONTAL)
@@ -60,6 +61,7 @@ class LoginDialog(wx.Dialog):
         auth = Autentificador()
         resultado = auth.validar_login(usuario, contraseña)
         if resultado is not None:
+            self.usuario_logueado = resultado
             self.EndModal(wx.ID_OK)
         else:
-            wx.MessageBox("mensaje", "título", wx.OK | wx.ICON_ERROR)
+            wx.MessageBox("Usuario o contraseña incorrecto", "Error", wx.OK | wx.ICON_ERROR)

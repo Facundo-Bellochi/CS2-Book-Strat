@@ -1,12 +1,13 @@
 import wx
 from views.acceso_frame import AccesoFrame
+from utils.tema import *
 
 class SplashFrame(wx.Frame):
     def __init__(self):
             super().__init__(None, title="Cs2 Tracking")
             self.SetClientSize(wx.Size(800,400))
             panel = wx.Panel(self)
-            panel.SetBackgroundColour(wx.Colour(30, 30, 30))
+            panel.SetBackgroundColour(COLOR_FONDO)
             
             titulo = wx.StaticText(panel, label="CS2 MAJOR TRACKER")
             subtitulo = wx.StaticText(panel, label="Seguimiento de torneos oficiales -IEM Colonia 2026")
@@ -20,10 +21,10 @@ class SplashFrame(wx.Frame):
             sizer.AddStretchSpacer()
             
             panel.SetSizer(sizer)
-            panel.SetBackgroundColour(wx.Colour(30,30,30))
+            panel.SetBackgroundColour(COLOR_FONDO)
             
-            titulo.SetForegroundColour(wx.WHITE)
-            subtitulo.SetForegroundColour(wx.Colour(200, 200, 200))
+            titulo.SetForegroundColour(COLOR_NARANJA)
+            subtitulo.SetForegroundColour(COLOR_TEXTO)
             titulo.SetFont(fuente_grande)
             
             self.Center()

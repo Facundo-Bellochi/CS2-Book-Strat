@@ -2,33 +2,36 @@ import wx
 from views.login_dialog import LoginDialog
 from views.registro_dialog import RegistroDialog
 from views.ventana_principal import VentanaPrincipal
+from utils.tema import *
 
 class AccesoFrame(wx.Frame):
     def __init__(self):
         super().__init__(None, title="CS2 Tracker - Acceso")
         self.SetClientSize(wx.Size(800,400))
         panel = wx.Panel(self)
-        panel.SetBackgroundColour(wx.Colour(30, 30, 30))
+        panel.SetBackgroundColour(COLOR_FONDO)
         
         titulo = wx.StaticText(panel, label="CS2 MAJOR TRACKER")
         
         fuente_grande = wx.Font(20, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         fuente_botones = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         
-        titulo.SetForegroundColour(wx.WHITE)    
+        titulo.SetForegroundColour(COLOR_TEXTO)    
         titulo.SetFont(fuente_grande)
         
         btn_ingresar = wx.Button(panel, label="Ingresar", size=(150,45))
-        btn_ingresar.SetBackgroundColour(wx.Colour(235, 110, 30)) 
+        btn_ingresar.SetBackgroundColour(COLOR_NARANJA) 
         btn_registrar = wx.Button(panel, label="Registrarse", size=(150,45))
         btn_salir = wx.Button(panel, label="Salir", size=(150,45))        
         
-        btn_ingresar.SetBackgroundColour(wx.Colour(235, 110, 30)) # Naranja CS2
-        btn_ingresar.SetForegroundColour(wx.WHITE)
+        
+        btn_ingresar.SetForegroundColour(COLOR_TEXTO)
         btn_ingresar.SetFont(fuente_botones)
-        btn_registrar.SetForegroundColour(wx.WHITE)
+        btn_registrar.SetBackgroundColour(COLOR_BOTON)
+        btn_registrar.SetForegroundColour(COLOR_TEXTO)
         btn_registrar.SetFont(fuente_botones)
-        btn_salir.SetForegroundColour(wx.WHITE)
+        btn_salir.SetBackgroundColour(COLOR_BOTON)
+        btn_salir.SetForegroundColour(COLOR_TEXTO)
         btn_salir.SetFont(fuente_botones)
 
 
@@ -57,18 +60,15 @@ class AccesoFrame(wx.Frame):
     def on_abrir_login(self, event):
         dialogo = LoginDialog(self)
         resultado = dialogo.ShowModal() # Guardamos el resultado del diálogo
-        dialogo.Destroy()
         
-        # 2. Verificar si el usuario presionó el botón de "Ingresar" dentro del Login
         if resultado == wx.ID_OK:
-            # Aquí podrías capturar los datos de dialogo.txt_usuario.GetValue() si hiciera falta
+            usuario = dialogo.usuario_logueado
             
-            # Instanciar y mostrar la ventana principal
-            ventana_main = VentanaPrincipal(None, title="CS2 Major Tracker")
+            ventana_main = VentanaPrincipal(None, usuario, title="CS2 Major Tracker")
             ventana_main.Show()
             
-            # Cerrar por completo el frame de acceso para que no quede de fondo
             self.Close()
+        dialogo.Destroy()
         
     def on_abrir_registro(self, event):
         dialogo = RegistroDialog(self)
