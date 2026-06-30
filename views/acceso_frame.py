@@ -1,6 +1,7 @@
 import wx
 from views.login_dialog import LoginDialog
 from views.registro_dialog import RegistroDialog
+from views.ventana_principal import VentanaPrincipal
 
 class AccesoFrame(wx.Frame):
     def __init__(self):
@@ -55,8 +56,19 @@ class AccesoFrame(wx.Frame):
         
     def on_abrir_login(self, event):
         dialogo = LoginDialog(self)
-        dialogo.ShowModal()
+        resultado = dialogo.ShowModal() # Guardamos el resultado del diálogo
         dialogo.Destroy()
+        
+        # 2. Verificar si el usuario presionó el botón de "Ingresar" dentro del Login
+        if resultado == wx.ID_OK:
+            # Aquí podrías capturar los datos de dialogo.txt_usuario.GetValue() si hiciera falta
+            
+            # Instanciar y mostrar la ventana principal
+            ventana_main = VentanaPrincipal(None, title="CS2 Major Tracker")
+            ventana_main.Show()
+            
+            # Cerrar por completo el frame de acceso para que no quede de fondo
+            self.Close()
         
     def on_abrir_registro(self, event):
         dialogo = RegistroDialog(self)

@@ -1,6 +1,8 @@
 import wx
 import os
 from views.panel_inicio import PanelInicio
+# Importamos el nuevo panel (asegurate de que la ruta de carpetas coincida con tu estructura)
+from views.panel_fixture import PanelFixture 
 
 class DialogoConfiguracion(wx.Dialog):
     def __init__(self, parent):
@@ -9,7 +11,7 @@ class DialogoConfiguracion(wx.Dialog):
         sizer = wx.BoxSizer(wx.VERTICAL)
         
         sizer.Add(wx.StaticText(self, label="Cambiar Equipo Favorito:"), 0, wx.ALL, 10)
-        self.selector_equipo = wx.Choice(self, choices=["9z Team", "Astralis", "Aurora Gaming", "B8 Esports", "BetBoom Team", "BIG Clan", "Falcons", "FlyQuest", "FURIA Esports", "FUT Esports", "G2 Esports", "Gaimin Gladiators", "GamerLegion", "HEROIC", "Legacy", "Lynn Vision Gaming", "M80", "MIBR", "Monte", "MOUZ", "Natus Vincere", "NRG Esports", "paiN Gaming", "PARIVISION", "Sharks Esports", "SINNERS Esports", "Team Liquid", "Team Spirit", "Team Vitality", "The MongolZ", "THUNDER dOWNUNDER", "TYLOO"])
+        self.selector_equipo = wx.Choice(self, choices=["9z Team", "Astralis", "Aurora Gaming", "B8 Esports", "BetBoom Team", "BIG Clan", "Falcons", "FlyQuest", "FURIA Esports", "FUT Esports", "G2 Esports", "Gaimin Gladiators", "GamerLegion", "HEROIC", "Legacy", "Lynn Vision Gaming", "M80", "MIBR", "Monte", "MOUZ", "Natus Vector", "NRG Esports", "paiN Gaming", "PARIVISION", "Sharks Esports", "SINNERS Esports", "Team Liquid", "Team Spirit", "Team Vitality", "The MongolZ", "THUNDER dOWNUNDER", "TYLOO"])
         sizer.Add(self.selector_equipo, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 10)
         
         sizer.Add(wx.StaticText(self, label="Foto de Perfil:"), 0, wx.ALL, 10)
@@ -62,6 +64,9 @@ class VentanaPrincipal(wx.Frame):
         btn_equipos = wx.Button(barra, label="Equipos")
         btn_config = wx.Button(barra, label="⚙ Configuraciones")
         
+        # --- NUEVOS BINDS ---
+        btn_inicio.Bind(wx.EVT_BUTTON, self.mostrar_inicio)
+        btn_fixture.Bind(wx.EVT_BUTTON, self.mostrar_fixture)
         btn_config.Bind(wx.EVT_BUTTON, self.abrir_configuracion)
         
         barra_sizer.Add(btn_inicio, 0, wx.ALL, 5)
@@ -73,6 +78,25 @@ class VentanaPrincipal(wx.Frame):
         
         barra.SetSizer(barra_sizer)
         self.main_sizer.Add(barra, 0, wx.EXPAND)
+
+    # --- NUEVOS MÉTODOS PARA NAVEGACIÓN ---
+    def cambiar_panel(self, nuevo_panel_clase):
+        # Destruimos el panel viejo para liberar recursos y limpiar el contenedor
+        if self.panel_actual:
+            self.panel_actual.Destroy()
+        
+        # Instanciamos el nuevo panel pasándole el contenedor como padre
+        self.panel_actual = nuevo_panel_clase(self.contenedor)
+        self.contenedor_sizer.Add(self.panel_actual, 1, wx.EXPAND)
+        
+        # Refrescamos la ventana para que se dibuje el cambio
+        self.contenedor.Layout()
+
+    def mostrar_inicio(self, event):
+        self.cambiar_panel(PanelInicio)
+
+    def mostrar_fixture(self, event):
+        self.cambiar_panel(PanelFixture)
 
     def abrir_configuracion(self, event):
         diag = DialogoConfiguracion(self)
