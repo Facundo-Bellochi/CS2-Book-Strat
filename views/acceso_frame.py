@@ -63,7 +63,6 @@ class AccesoFrame(wx.Frame):
         
         if resultado == wx.ID_OK:
             usuario = dialogo.usuario_logueado
-            
             ventana_main = VentanaPrincipal(None, usuario, title="CS2 Major Tracker")
             ventana_main.Show()
             

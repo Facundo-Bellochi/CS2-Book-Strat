@@ -7,7 +7,8 @@ class LoginDialog(wx.Dialog):
         super().__init__(parent, title="CS2 Tracker - Iniciar Sesión")
         self.SetClientSize(wx.Size(800,400))
         panel = wx.Panel(self)
-        panel.SetBackgroundColour(COLOR_FONDO)
+        self.SetBackgroundColour(COLOR_FONDO)
+        #panel.SetBackgroundColour(COLOR_FONDO)
         
         fuente_labels = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         fuente_botones = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
@@ -33,7 +34,7 @@ class LoginDialog(wx.Dialog):
         grilla.Add(lbl_usuario, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_RIGHT)
         grilla.Add(self.txt_usuario, 0, wx.EXPAND)
         grilla.Add(lbl_contraseña, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_RIGHT)
-        grilla.Add(self.txt_contrasenia, 0, wx.EXPAND)
+        grilla.Add(self.txt_contraseña, 0, wx.EXPAND)
         
         btn_confirmar = wx.Button(panel, label="Ingresar", size=(150, 45))
         btn_confirmar.SetBackgroundColour(COLOR_NARANJA)
@@ -84,4 +85,10 @@ class LoginDialog(wx.Dialog):
 
         self.lbl_error.SetLabel("")
         # Acá iría la validación real contra el usuario guardado
-        self.EndModal(wx.ID_OK)
+        auth = Autentificador()
+        resultado = auth.validar_login(usuario, contraseña)
+        if resultado is not None:
+            self.usuario_logueado = resultado
+            self.EndModal(wx.ID_OK)
+        else:
+            wx.MessageBox("Usuario o contraseña incorrecto", "Error", wx.OK | wx.ICON_ERROR)
