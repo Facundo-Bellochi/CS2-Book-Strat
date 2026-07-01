@@ -120,10 +120,10 @@ class PanelEquipos(wx.Panel):
 
     def cambiar_tipo(self, event):
         opcion = self.selector_tipo.GetStringSelection()
-        if opcion == "historial de Campeones":
+        if opcion == "Historial de Campeones":
             wx.MessageBox(
                 "acá se muestra el historial de campeones",
-                "historial")
+                "Historial")
 
 
 # Ventana solo para probar
