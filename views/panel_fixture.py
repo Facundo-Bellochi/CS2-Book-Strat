@@ -1,4 +1,5 @@
 import wx
+<<<<<<< HEAD
 import os
 import json
 from services.gestor_json import GestorJSON
@@ -9,6 +10,12 @@ from utils.tema import *
 # ==============================================================================
 # DATOS — reemplazar por gestor.leer_torneo() cuando llegue la API/JSON
 # ==============================================================================
+=======
+import json
+import os
+from utils.tema import *
+
+>>>>>>> origin/juli-branch
 def _get_datos_torneo():
     ruta_json = os.path.join("data", "torneo.json")
     if not os.path.exists(ruta_json):
@@ -30,13 +37,81 @@ def _get_datos_torneo():
     # 2. Procesar cada fase segun si es suizo o playoofs
     for nombre_fase, partidos_fase in fases.items():
         if "Stage" in nombre_fase:  
+<<<<<<< HEAD
             datos_procesados[nombre_fase] = procesar_swiss(partidos_fase)
+=======
+            datos_procesados[nombre_fase] = _procesar_swiss(partidos_fase)
+>>>>>>> origin/juli-branch
         else: 
             datos_procesados[nombre_fase] = _procesar_bracket(partidos_fase)
             
     return datos_procesados
 
+<<<<<<< HEAD
 
+=======
+def _procesar_swiss(partidos_fase):
+    equipos_stats = {}
+    partidos_ui = []
+    partidos_jugados_por_equipo = {}
+
+    for p in partidos_fase:
+        e1, e2 = p["equipo1"], p["equipo2"]
+        res = p["resultado"]
+
+        jugados_e1 = partidos_jugados_por_equipo.get(e1, 0)
+        jugados_e2 = partidos_jugados_por_equipo.get(e2, 0)
+        ronda = max(jugados_e1, jugados_e2) + 1
+
+        partidos_jugados_por_equipo[e1] = jugados_e1 + 1
+        partidos_jugados_por_equipo[e2] = jugados_e2 + 1
+
+        if e1 not in equipos_stats: equipos_stats[e1] = {"w": 0, "l": 0}
+        if e2 not in equipos_stats: equipos_stats[e2] = {"w": 0, "l": 0}
+        
+        # Parsear el resultado (ej. "2-1")
+        s1, s2 = map(int, res.split("-"))
+        if s1 > s2:
+            equipos_stats[e1]["w"] += 1
+            equipos_stats[e2]["l"] += 1
+        else:
+            equipos_stats[e2]["w"] += 1
+            equipos_stats[e1]["l"] += 1
+            
+        fmt = "BO3" if (s1 == 2 or s2 == 2) else "BO1"
+        
+        partidos_ui.append({
+            "r": ronda, "e1": e1, "e2": e2, "res": res, "fmt": fmt
+        })
+        
+    # Agrupar equipos por su récord final para generar las columnas
+    records_agrupados = {}
+    for eq, stats in equipos_stats.items():
+        record_str = f"{stats['w']}-{stats['l']}"
+        estado = "neutro"
+        
+        # En los Majors, 3 victorias clasifican y 3 derrotas eliminan
+        if stats['w'] >= 3: estado = "avanza"
+        elif stats['l'] >= 3: estado = "elimina"
+        
+        if record_str not in records_agrupados:
+            records_agrupados[record_str] = []
+        records_agrupados[record_str].append({"nombre": eq, "estado": estado})
+        
+    # Ordenar las columnas (ej: 3-0 primero, luego 3-1, 2-0, etc.)
+    columnas_ui = []
+    for rec in sorted(records_agrupados.keys(), key=lambda x: (int(x.split('-')[0]), -int(x.split('-')[1])), reverse=True):
+        columnas_ui.append({
+            "record": rec,
+            "equipos": records_agrupados[rec]
+        })
+        
+    return {
+        "tipo": "swiss",
+        "columnas": columnas_ui,
+        "partidos": partidos_ui
+    }
+>>>>>>> origin/juli-branch
 
 def _procesar_bracket(partidos_fase):
     # Ordenamos los partidos de la fase de eliminación cronológicamente
@@ -83,7 +158,10 @@ def _procesar_bracket(partidos_fase):
 class PanelFixture(wx.Panel):
     def __init__(self, parent, datos=None):
         super().__init__(parent)
+<<<<<<< HEAD
         self.SetClientSize(wx.Size(800,400))
+=======
+>>>>>>> origin/juli-branch
         self.SetBackgroundColour(COLOR_FONDO)
         self.datos = datos if datos is not None else _get_datos_torneo()
         self._construir_ui()
@@ -105,6 +183,7 @@ class PanelFixture(wx.Panel):
         if opciones_combo:
             self.combo.SetSelection(0)
         self.combo.SetMinSize((220, 28))
+<<<<<<< HEAD
         
         #Boton PDF
         btn_pdf = wx.Button(barra, label="Descargar PDF", size=(100, 45))
@@ -113,6 +192,10 @@ class PanelFixture(wx.Panel):
         
         sizer_barra.Add(titulo, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 10)
         sizer_barra.Add(btn_pdf, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 8)
+=======
+
+        sizer_barra.Add(titulo, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 10)
+>>>>>>> origin/juli-branch
         sizer_barra.Add(self.combo, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 8)
         barra.SetSizer(sizer_barra)
 
@@ -130,6 +213,7 @@ class PanelFixture(wx.Panel):
             self._mostrar(self.combo.GetString(0))
         
         self.combo.Bind(wx.EVT_CHOICE, lambda e: self._mostrar(self.combo.GetString(self.combo.GetSelection())))
+<<<<<<< HEAD
         
     def on_exportar(self, event):
         seleccion = self.combo.GetStringSelection()
@@ -143,6 +227,8 @@ class PanelFixture(wx.Panel):
                 exportador = ExportadorPDF(ruta, partidos_filtrados)
                 exportador.exportar()
                 wx.MessageBox("PDF exportado correctamente", "Éxito", wx.OK | wx.ICON_INFORMATION)
+=======
+>>>>>>> origin/juli-branch
 
     def _mostrar(self, stage):
         self.sizer_contenedor.Clear(True)

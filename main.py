@@ -11,5 +11,4 @@ class MajorTrackerApp(wx.App):
 
 if __name__ == "__main__":
     app = MajorTrackerApp(False)  # False = no redirige print/errores a una ventana aparte
-    app.MainLoop()
-    
+    app.MainLoop() 
