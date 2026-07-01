@@ -61,7 +61,7 @@ class GestorJSON:
     # ── EQUIPOS ───────────────────────────────────────────────
 
     def obtener_equipos(self):
-        return self._leer(self.ARCHIVO_EQUIPOS)
+        return self._leer(self.ARCHIVO_EQUIPOS)['equipos']
 
     def buscar_equipo(self, nombre):
         for equipo in self.obtener_equipos():

@@ -1,5 +1,6 @@
 import wx
 import os
+from services.gestor_json import GestorJSON
 from views.panel_inicio import PanelInicio
 from views.panel_fixture import PanelFixture 
 from views.panel_equipos import PanelEquipos
@@ -12,11 +13,15 @@ class DialogoConfiguracion(wx.Dialog):
         super().__init__(parent, title="Configuracion de Usuario")
         self.SetClientSize(wx.Size(800,400))
         self.SetBackgroundColour(COLOR_FONDO)
-        
+        gestor = GestorJSON()
+        equipos = gestor.obtener_equipos()
+        nombres = [equipo["nombre"] for equipo in equipos]
+  
+            
         sizer = wx.BoxSizer(wx.VERTICAL)
         
         sizer.Add(wx.StaticText(self, label="Cambiar Equipo Favorito:"), 0, wx.ALL, 10)
-        self.selector_equipo = wx.Choice(self, choices=["9z Team", "Astralis", "Aurora Gaming", "B8 Esports", "BetBoom Team", "BIG Clan", "Falcons", "FlyQuest", "FURIA Esports", "FUT Esports", "G2 Esports", "Gaimin Gladiators", "GamerLegion", "HEROIC", "Legacy", "Lynn Vision Gaming", "M80", "MIBR", "Monte", "MOUZ", "Natus Vector", "NRG Esports", "paiN Gaming", "PARIVISION", "Sharks Esports", "SINNERS Esports", "Team Liquid", "Team Spirit", "Team Vitality", "The MongolZ", "THUNDER dOWNUNDER", "TYLOO"])
+        self.selector_equipo = wx.Choice(self, choices=nombres)
         sizer.Add(self.selector_equipo, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 10)
         
         sizer.Add(wx.StaticText(self, label="Foto de Perfil:"), 0, wx.ALL, 10)
@@ -47,7 +52,7 @@ class VentanaPrincipal(wx.Frame):
         self.contenedor_sizer = wx.BoxSizer(wx.VERTICAL)
         self.contenedor.SetSizer(self.contenedor_sizer)
         
-        self.panel_actual = PanelInicio(self.contenedor)
+        self.panel_actual = PanelInicio(self.contenedor, self.usuario)
         self.contenedor_sizer.Add(self.panel_actual, 1, wx.EXPAND)
         
         self.main_sizer.Add(self.contenedor, 1, wx.EXPAND)
@@ -100,7 +105,11 @@ class VentanaPrincipal(wx.Frame):
         self.contenedor.Layout()
 
     def mostrar_inicio(self, event):
-        self.cambiar_panel(PanelInicio)
+        if self.panel_actual:
+            self.panel_actual.Destroy()
+        self.panel_actual = PanelInicio(self.contenedor, self.usuario)
+        self.contenedor_sizer.Add(self.panel_actual, 1, wx.EXPAND)
+        self.contenedor.Layout()
 
     def mostrar_fixture(self, event):
         self.cambiar_panel(PanelFixture)
@@ -111,5 +120,10 @@ class VentanaPrincipal(wx.Frame):
         
     def abrir_configuracion(self, event):
         diag = DialogoConfiguracion(self)
-        diag.ShowModal()
+        if diag.ShowModal() == wx.ID_OK:
+            equipo_elegido = diag.selector_equipo.GetStringSelection()
+            gestor = GestorJSON()
+            gestor.actualizar_usuario(self.usuario.nombre, {"equipo_favorito": equipo_elegido})
+            self.usuario.equipo_favorito = equipo_elegido
+            self.mostrar_inicio(None)
         diag.Destroy()

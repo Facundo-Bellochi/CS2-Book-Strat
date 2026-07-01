@@ -1,0 +1,1301 @@
+{
+  "equipos": [
+    {
+      "nombre": "Spirit",
+      "pais": "Europa",
+      "ranking": 1,
+      "jugadores": [
+        {
+          "nickname": "sh1ro",
+          "nombre_real": "Dmitry Sokolov",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "magixx",
+          "nombre_real": "Boris Vorobiev",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "tN1R",
+          "nombre_real": "Andrey Tatarinovich",
+          "pais": "Bielorrusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "zont1x",
+          "nombre_real": "Myroslav Plakhotia",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "donk",
+          "nombre_real": "Danil Kryshkovets",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Falcons",
+      "pais": "Europa",
+      "ranking": 2,
+      "jugadores": [
+        {
+          "nickname": "karrigan",
+          "nombre_real": "Finn Andersen",
+          "pais": "Dinamarca",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "NiKo",
+          "nombre_real": "Nikola Kovač",
+          "pais": "Bosnia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "TeSeS",
+          "nombre_real": "René Madsen",
+          "pais": "Dinamarca",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "m0NESY",
+          "nombre_real": "Ilya Osipov",
+          "pais": "Rusia",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "kyousuke",
+          "nombre_real": "Maksim Lukin",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Vitality",
+      "pais": "Europa",
+      "ranking": 3,
+      "jugadores": [
+        {
+          "nickname": "apEX",
+          "nombre_real": "Dan Madesclaire",
+          "pais": "Francia",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "ropz",
+          "nombre_real": "Robin Kool",
+          "pais": "Estonia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "ZywOo",
+          "nombre_real": "Mathieu Herbaut",
+          "pais": "Francia",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "flameZ",
+          "nombre_real": "Shahar Shushan",
+          "pais": "Israel",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "mezii",
+          "nombre_real": "William Merriman",
+          "pais": "Gran Bretaña",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Natus Vincere",
+      "pais": "Europa",
+      "ranking": 4,
+      "jugadores": [
+        {
+          "nickname": "Aleksib",
+          "nombre_real": "Aleksi Virolainen",
+          "pais": "Finlandia",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "iM",
+          "nombre_real": "Mihai Ivan",
+          "pais": "Rumania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "b1t",
+          "nombre_real": "Valeriy Vakhovskiy",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "w0nderful",
+          "nombre_real": "Ihor Zhdanov",
+          "pais": "Ucrania",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "makazze",
+          "nombre_real": "Drin Shaqiri",
+          "pais": "Kosovo",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "FURIA",
+      "pais": "Américas",
+      "ranking": 5,
+      "jugadores": [
+        {
+          "nickname": "FalleN",
+          "nombre_real": "Gabriel Toledo",
+          "pais": "Brasil",
+          "rol": "Awper / IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "yuurih",
+          "nombre_real": "Yuri Santos",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "YEKINDAR",
+          "nombre_real": "Mareks Gaļinskis",
+          "pais": "Letonia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "KSCERATO",
+          "nombre_real": "Kaike Cerato",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "molodoy",
+          "nombre_real": "Danil Golubenko",
+          "pais": "Kazajistán",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "MOUZ",
+      "pais": "Europa",
+      "ranking": 6,
+      "jugadores": [
+        {
+          "nickname": "torzsi",
+          "nombre_real": "Ádám Torzsás",
+          "pais": "Hungría",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "Spinx",
+          "nombre_real": "Lotan Giladi",
+          "pais": "Israel",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "jL",
+          "nombre_real": "Justinas Lekavicius",
+          "pais": "Lituania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "xertioN",
+          "nombre_real": "Dorian Berman",
+          "pais": "Israel",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "xelex",
+          "nombre_real": "Adrian Vincze",
+          "pais": "Hungría",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Legacy",
+      "pais": "Américas",
+      "ranking": 7,
+      "jugadores": [
+        {
+          "nickname": "arT",
+          "nombre_real": "Andrei Piovezan",
+          "pais": "Brasil",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "dumau",
+          "nombre_real": "Eduardo Wolkmer",
+          "pais": "Brasil",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "latto",
+          "nombre_real": "Bruno Rebelatto",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "n1ssim",
+          "nombre_real": "Vinicius Pereira",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "saadzin",
+          "nombre_real": "Guilherme Pacheco",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Aurora",
+      "pais": "Europa",
+      "ranking": 8,
+      "jugadores": [
+        {
+          "nickname": "MAJ3R",
+          "nombre_real": "Engin Küpeli",
+          "pais": "Turquía",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "XANTARES",
+          "nombre_real": "Ismailcan Dörtkardeş",
+          "pais": "Turquía",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "woxic",
+          "nombre_real": "Özgür Eker",
+          "pais": "Turquía",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "soulfly",
+          "nombre_real": "Caner Kesici",
+          "pais": "Turquía",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Wicadia",
+          "nombre_real": "Ali Haydar Yalçın",
+          "pais": "Turquía",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "G2",
+      "pais": "Europa",
+      "ranking": 9,
+      "jugadores": [
+        {
+          "nickname": "huNter-",
+          "nombre_real": "Nemanja Kovač",
+          "pais": "Bosnia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "NertZ",
+          "nombre_real": "Guy Iluz",
+          "pais": "Israel",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "SunPayus",
+          "nombre_real": "Álvaro García",
+          "pais": "España",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "HeavyGod",
+          "nombre_real": "Nikita Martynenko",
+          "pais": "Israel",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "MATYS",
+          "nombre_real": "Matúš Šimko",
+          "pais": "Eslovaquia",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "BetBoom",
+      "pais": "Europa",
+      "ranking": 10,
+      "jugadores": [
+        {
+          "nickname": "Boombl4",
+          "nombre_real": "Kirill Mikhailov",
+          "pais": "Rusia",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "zorte",
+          "nombre_real": "Aleksandr Zagodyrenko",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "d1Ledez",
+          "nombre_real": "Daniil Kustov",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "FL4MUS",
+          "nombre_real": "Timur Marev",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Magnojez",
+          "nombre_real": "Kirill Rodnov",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "FUT",
+      "pais": "Europa",
+      "ranking": 11,
+      "jugadores": [
+        {
+          "nickname": "dem0n",
+          "nombre_real": "Dmytro Myroshnychenko",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "lauNX",
+          "nombre_real": "Laurențiu Țârlea",
+          "pais": "Rumania",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "Krabeni",
+          "nombre_real": "Aulon Fazlija",
+          "pais": "Kosovo",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "cmtry",
+          "nombre_real": "Nikita Samolotov",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "dziugss",
+          "nombre_real": "Džiugas Steponavičius",
+          "pais": "Lituania",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "9z",
+      "pais": "Américas",
+      "ranking": 12,
+      "jugadores": [
+        {
+          "nickname": "max",
+          "nombre_real": "Maximiliano Gonzalez",
+          "pais": "Uruguay",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "dgt",
+          "nombre_real": "Franco Garcia",
+          "pais": "Uruguay",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "meyern",
+          "nombre_real": "Ignacio Meyer",
+          "pais": "Argentina",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "luchov",
+          "nombre_real": "Luciano Herrera",
+          "pais": "Argentina",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "HUASOPEEK",
+          "nombre_real": "Matias Ibañez Hernandez",
+          "pais": "Chile",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "The MongolZ",
+      "pais": "Asia",
+      "ranking": 13,
+      "jugadores": [
+        {
+          "nickname": "bLitz",
+          "nombre_real": "Garidmagnai Byambasuren",
+          "pais": "Mongolia",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "Techno",
+          "nombre_real": "Sodbayar Munkhbold",
+          "pais": "Mongolia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "mzinho",
+          "nombre_real": "Ayush Batbold",
+          "pais": "Mongolia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "910",
+          "nombre_real": "Usukhbayar Banzragch",
+          "pais": "Mongolia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "cobrazera",
+          "nombre_real": "Anarbileg Uuganbayar",
+          "pais": "Mongolia",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "B8",
+      "pais": "Europa",
+      "ranking": 14,
+      "jugadores": [
+        {
+          "nickname": "alex666",
+          "nombre_real": "Alexey Yarmoshchuk",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "npl",
+          "nombre_real": "Andrii Kukharskyi",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "kensizor",
+          "nombre_real": "Artem Kapran",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "esenthial",
+          "nombre_real": "Dmytro Tsvir",
+          "pais": "Ucrania",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "s1zzi",
+          "nombre_real": "Danylo Vinnyk",
+          "pais": "Ucrania",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Astralis",
+      "pais": "Europa",
+      "ranking": 15,
+      "jugadores": [
+        {
+          "nickname": "HooXi",
+          "nombre_real": "Rasmus Nielsen",
+          "pais": "Dinamarca",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "phzy",
+          "nombre_real": "Love Smidebrant",
+          "pais": "Suecia",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "jabbi",
+          "nombre_real": "Jakob Nygaard",
+          "pais": "Dinamarca",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Staehr",
+          "nombre_real": "Victor Staehr",
+          "pais": "Dinamarca",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "ryu",
+          "nombre_real": "Gytis Glušauskas",
+          "pais": "Lituania",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "GamerLegion",
+      "pais": "Europa",
+      "ranking": 16,
+      "jugadores": [
+        {
+          "nickname": "Snax",
+          "nombre_real": "Janusz Pogorzelski",
+          "pais": "Polonia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "REZ",
+          "nombre_real": "Fredrik Sterner",
+          "pais": "Suecia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Tauson",
+          "nombre_real": "Sebastian Tauson Lindelof",
+          "pais": "Dinamarca",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "PR",
+          "nombre_real": "Oldřich Nový",
+          "pais": "República Checa",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "hypex",
+          "nombre_real": "Milan Polowiec",
+          "pais": "Polonia",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Monte",
+      "pais": "Europa",
+      "ranking": 17,
+      "jugadores": [
+        {
+          "nickname": "Rainwaker",
+          "nombre_real": "Aleks Petrov",
+          "pais": "Bulgaria",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Bymas",
+          "nombre_real": "Aurimas Pipiras",
+          "pais": "Lituania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "afro",
+          "nombre_real": "Aurélien Drapier",
+          "pais": "Francia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Gizmy",
+          "nombre_real": "Jack von Spreckelsen",
+          "pais": "Gran Bretaña",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "AZUWU",
+          "nombre_real": "Oscar Bell",
+          "pais": "Gran Bretaña",
+          "rol": "IGL",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "MIBR",
+      "pais": "Américas",
+      "ranking": 18,
+      "jugadores": [
+        {
+          "nickname": "LNZ",
+          "nombre_real": "Linus Holtäng",
+          "pais": "Suecia",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "brnz4n",
+          "nombre_real": "Breno Poletto",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "insani",
+          "nombre_real": "Felipe Yuji",
+          "pais": "Brasil",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "venomzera",
+          "nombre_real": "Carlos Eduardo",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "kl1m",
+          "nombre_real": "Klimentii Krivosheev",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "PARIVISION",
+      "pais": "Europa",
+      "ranking": 19,
+      "jugadores": [
+        {
+          "nickname": "Jame",
+          "nombre_real": "Dzhami Ali",
+          "pais": "Rusia",
+          "rol": "Awper / IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "BELCHONOKK",
+          "nombre_real": "Andrey Yasinskiy",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "xiELO",
+          "nombre_real": "Vladislav Lysov",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "nota",
+          "nombre_real": "Emil Moskvitin",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "zweih",
+          "nombre_real": "Ivan Gogin",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "magic",
+      "pais": "Europa",
+      "ranking": 20,
+      "jugadores": [
+        {
+          "nickname": "MaSvAl",
+          "nombre_real": "Svyatoslav Masko",
+          "pais": "Bielorrusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "sFade8",
+          "nombre_real": "Vitaliy Marushka",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "AW",
+          "nombre_real": "Andrey Anisimov",
+          "pais": "Rusia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "mo0N",
+          "nombre_real": "Abdurakhim Issa",
+          "pais": "Kazajistán",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "tenzy",
+          "nombre_real": "Nikita Kochenyuk",
+          "pais": "Rusia",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "paiN",
+      "pais": "Américas",
+      "ranking": 21,
+      "jugadores": [
+        {
+          "nickname": "vsm",
+          "nombre_real": "Vinicius Moreira",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "biguzera",
+          "nombre_real": "Rodrigo Bittencourt",
+          "pais": "Brasil",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "piriajr",
+          "nombre_real": "Guilherme Barbosa",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "saffee",
+          "nombre_real": "Rafael Costa",
+          "pais": "Brasil",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "snow",
+          "nombre_real": "João Vinicius",
+          "pais": "Brasil",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "TYLOO",
+      "pais": "Asia",
+      "ranking": 22,
+      "jugadores": [
+        {
+          "nickname": "JamYoung",
+          "nombre_real": "Yi Yang",
+          "pais": "China",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Jee",
+          "nombre_real": "Dongkai Ji",
+          "pais": "China",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Mercury",
+          "nombre_real": "Jingxiang Wang",
+          "pais": "China",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Moseyuh",
+          "nombre_real": "Qianhao Chen",
+          "pais": "China",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "Zero",
+          "nombre_real": "Su Jingshen",
+          "pais": "China",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "FaZe",
+      "pais": "Europa",
+      "ranking": 23,
+      "jugadores": [
+        {
+          "nickname": "frozen",
+          "nombre_real": "David Čerňanský",
+          "pais": "Eslovaquia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Twistzz",
+          "nombre_real": "Russel Van Dulken",
+          "pais": "Canadá",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "broky",
+          "nombre_real": "Helvijs Saukants",
+          "pais": "Letonia",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "Neityu",
+          "nombre_real": "Ryan Aubry",
+          "pais": "Francia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "jcobbb",
+          "nombre_real": "Jakub Pietruszewski",
+          "pais": "Polonia",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "M80",
+      "pais": "Américas",
+      "ranking": 24,
+      "jugadores": [
+        {
+          "nickname": "slaxz-",
+          "nombre_real": "Fritz Dietrich",
+          "pais": "Alemania",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "Swisher",
+          "nombre_real": "Michael Schmid",
+          "pais": "Estados Unidos",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "s1n",
+          "nombre_real": "Elias Stein",
+          "pais": "Alemania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "JBa",
+          "nombre_real": "Josh Barutt",
+          "pais": "Estados Unidos",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "Lake",
+          "nombre_real": "Mason Sanderson",
+          "pais": "Estados Unidos",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "BIG",
+      "pais": "Europa",
+      "ranking": 25,
+      "jugadores": [
+        {
+          "nickname": "tabseN",
+          "nombre_real": "Johannes Wodarz",
+          "pais": "Alemania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "JDC",
+          "nombre_real": "Jon de Castro",
+          "pais": "Alemania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "faveN",
+          "nombre_real": "Josef Baumann",
+          "pais": "Alemania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "blameF",
+          "nombre_real": "Benjamin Bremer",
+          "pais": "Dinamarca",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "gr1ks",
+          "nombre_real": "Gleb Gazin",
+          "pais": "Bielorrusia",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Ninjas in Pyjamas",
+      "pais": "Europa",
+      "ranking": 26,
+      "jugadores": [
+        {
+          "nickname": "Snappi",
+          "nombre_real": "Marco Pfeiffer",
+          "pais": "Dinamarca",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "stavn",
+          "nombre_real": "Martin Lund",
+          "pais": "Dinamarca",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "sjuush",
+          "nombre_real": "Rasmus Beck",
+          "pais": "Dinamarca",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "xKacpersky",
+          "nombre_real": "Kacper Gabara",
+          "pais": "Polonia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "cairne",
+          "nombre_real": "Artem Mushynskyi",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Inner Circle",
+      "pais": "Europa",
+      "ranking": 27,
+      "jugadores": [
+        {
+          "nickname": "cptkurtka023",
+          "nombre_real": "Arseniy Derevinskiy",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "headtr1ck",
+          "nombre_real": "Daniil Valitov",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "zeRRoFIX",
+          "nombre_real": "Eduard Petrovskyi",
+          "pais": "Ucrania",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "onic",
+          "nombre_real": "Viktor Babii",
+          "pais": "Ucrania",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Dawy",
+          "nombre_real": "David Bibik",
+          "pais": "Ucrania",
+          "rol": "IGL",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Alliance",
+      "pais": "Europa",
+      "ranking": 28,
+      "jugadores": [
+        {
+          "nickname": "twist",
+          "nombre_real": "Simon Eliasson",
+          "pais": "Suecia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "eraa",
+          "nombre_real": "Sean Knutsson",
+          "pais": "Suecia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "bobeksde",
+          "nombre_real": "Jonatan Persson",
+          "pais": "Suecia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "upE",
+          "nombre_real": "Markus Johansson",
+          "pais": "Suecia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "avid",
+          "nombre_real": "Arvid Åberg",
+          "pais": "Suecia",
+          "rol": "IGL",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Lynn Vision",
+      "pais": "Asia",
+      "ranking": 29,
+      "jugadores": [
+        {
+          "nickname": "Westmelon",
+          "nombre_real": "Zhe Niu",
+          "pais": "China",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "z4KR",
+          "nombre_real": "Sike Zhang",
+          "pais": "China",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Starry",
+          "nombre_real": "Lizhi Ye",
+          "pais": "China",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "EmiliaQAQ",
+          "nombre_real": "Junjie Tang",
+          "pais": "China",
+          "rol": "Awper",
+          "foto": ""
+        },
+        {
+          "nickname": "C4LLM3SU3",
+          "nombre_real": "Qihao Su",
+          "pais": "China",
+          "rol": "IGL",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nombre": "Wildcard",
+      "pais": "Américas",
+      "ranking": 30,
+      "jugadores": [
+        {
+          "nickname": "nEMANHA",
+          "nombre_real": "Nemanja Đukić",
+          "pais": "Serbia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "mhL",
+          "nombre_real": "Miłosz Knasiak",
+          "pais": "Polonia",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "Cxzi",
+          "nombre_real": "Danny Strzelczyk",
+          "pais": "Estados Unidos",
+          "rol": "Rifler",
+          "foto": ""
+        },
+        {
+          "nickname": "reck",
+          "nombre_real": "Ethan Serrano",
+          "pais": "Estados Unidos",
+          "rol": "IGL",
+          "foto": ""
+        },
+        {
+          "nickname": "HexT",
+          "nombre_real": "Jadan Postma",
+          "pais": "Canadá",
+          "rol": "Awper",
+          "foto": ""
+        }
+      ]
+    }
+  ],
+  "historial_campeones": [
+    {
+      "año": 2026,
+      "torneo": "IEM Cologne Major 2026",
+      "equipo": "Team Falcons"
+    },
+    {
+      "año": 2025,
+      "torneo": "BLAST.tv Budapest Major 2025",
+      "equipo": "Team Vitality"
+    },
+    {
+      "año": 2025,
+      "torneo": "BLAST.tv Austin Major 2025",
+      "equipo": "Team Vitality"
+    },
+    {
+      "año": 2024,
+      "torneo": "PGL Major Copenhagen 2024",
+      "equipo": "Natus Vincere"
+    },
+    {
+      "año": 2023,
+      "torneo": "BLAST.tv Paris Major 2023",
+      "equipo": "Vitality"
+    },
+    {
+      "año": 2022,
+      "torneo": "IEM Rio Major 2022",
+      "equipo": "Outsiders"
+    },
+    {
+      "año": 2022,
+      "torneo": "PGL Major Antwerp 2022",
+      "equipo": "Natus Vincere"
+    }
+  ]
+}

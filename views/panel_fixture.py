@@ -1,296 +1,85 @@
-# views/panel_fixture.py
 import wx
+import os
+import json
+from services.gestor_json import GestorJSON
+from services.exportador_pdf import ExportadorPDF
+from services.procesador_fixture import procesar_swiss
 from utils.tema import *
 
 # ==============================================================================
 # DATOS — reemplazar por gestor.leer_torneo() cuando llegue la API/JSON
 # ==============================================================================
 def _get_datos_torneo():
-    """
-    Para los stages: dict con columnas swiss (récord) → lista de equipos.
-    Estado: "avanza", "elimina", "neutro"
-    Para playoffs: estructura de bracket.
-    """
-    return {
-        # ── STAGE 1 ── 16 equipos, top 8 avanzan, bottom 8 eliminados
-        "Stage 1 (Contenders)": {
-            "tipo": "swiss",
-            "columnas": [
-                {
-                    "record": "3-0",
-                    "equipos": [
-                        {"nombre": "B8",      "estado": "avanza"},
-                        {"nombre": "BetBoom", "estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "3-1",
-                    "equipos": [
-                        {"nombre": "GamerLegion", "estado": "avanza"},
-                        {"nombre": "BIG",         "estado": "avanza"},
-                        {"nombre": "Heroic",      "estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "3-2",
-                    "equipos": [
-                        {"nombre": "Liquid",  "estado": "avanza"},
-                        {"nombre": "MIBR",    "estado": "avanza"},
-                        {"nombre": "FlyQuest","estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "2-3",
-                    "equipos": [
-                        {"nombre": "M80",    "estado": "elimina"},
-                        {"nombre": "NRG",    "estado": "elimina"},
-                        {"nombre": "SINNERS","estado": "elimina"},
-                    ]
-                },
-                {
-                    "record": "1-3",
-                    "equipos": [
-                        {"nombre": "Sharks",      "estado": "elimina"},
-                        {"nombre": "Lynn Vision", "estado": "elimina"},
-                        {"nombre": "THUNDER dU",  "estado": "elimina"},
-                    ]
-                },
-                {
-                    "record": "0-3",
-                    "equipos": [
-                        {"nombre": "Gaimin Gladiators", "estado": "elimina"},
-                        {"nombre": "TYLOO",             "estado": "elimina"},
-                    ]
-                },
-            ],
-            "partidos": [
-                # Ronda 1
-                {"r": 1, "e1": "GamerLegion","e2": "NRG",              "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "B8",         "e2": "TYLOO",            "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "Heroic",     "e2": "Sharks",           "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "BetBoom",    "e2": "Gaimin Gladiators","res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "BIG",        "e2": "Liquid",           "res": "0-2","fmt": "Bo1"},
-                {"r": 1, "e1": "M80",        "e2": "Lynn Vision",      "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "MIBR",       "e2": "THUNDER dU",       "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "SINNERS",    "e2": "FlyQuest",         "res": "0-2","fmt": "Bo1"},
-                # Ronda 2
-                {"r": 2, "e1": "GamerLegion","e2": "B8",               "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "Heroic",     "e2": "BetBoom",          "res": "0-2","fmt": "Bo1"},
-                {"r": 2, "e1": "Liquid",     "e2": "M80",              "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "MIBR",       "e2": "FlyQuest",         "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "NRG",        "e2": "TYLOO",            "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "Sharks",     "e2": "Gaimin Gladiators","res": "0-2","fmt": "Bo1"},
-                {"r": 2, "e1": "BIG",        "e2": "Lynn Vision",      "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "SINNERS",    "e2": "THUNDER dU",       "res": "2-0","fmt": "Bo1"},
-                # Ronda 3
-                {"r": 3, "e1": "GamerLegion","e2": "BetBoom",          "res": "0-2","fmt": "Bo3"},
-                {"r": 3, "e1": "Liquid",     "e2": "MIBR",             "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "NRG",        "e2": "BIG",              "res": "0-2","fmt": "Bo1"},
-                {"r": 3, "e1": "B8",         "e2": "FlyQuest",         "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "Heroic",     "e2": "SINNERS",          "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "M80",        "e2": "Gaimin Gladiators","res": "2-0","fmt": "Bo1"},
-                # Ronda 4
-                {"r": 4, "e1": "GamerLegion","e2": "Liquid",           "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "BIG",        "e2": "B8",               "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "Heroic",     "e2": "M80",              "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "BetBoom",    "e2": "NRG",              "res": "2-0","fmt": "Bo3"},
-                # Ronda 5
-                {"r": 5, "e1": "SINNERS",    "e2": "FlyQuest",         "res": "2-0","fmt": "Bo3"},
-                {"r": 5, "e1": "MIBR",       "e2": "TYLOO",            "res": "2-0","fmt": "Bo3"},
-            ]
-        },
+    ruta_json = os.path.join("data", "torneo.json")
+    if not os.path.exists(ruta_json):
+        return {"Sin Datos": {"tipo": "swiss", "columnas": [], "partidos": []}}
+    
+    with open(ruta_json, "r", encoding="utf-8") as f:
+        partidos_raw = json.load(f)
 
-        # ── STAGE 2 ── 16 equipos (8 invitados + 8 de Stage 1), top 8 avanzan
-        "Stage 2 (Challengers)": {
-            "tipo": "swiss",
-            "columnas": [
-                {
-                    "record": "3-0",
-                    "equipos": [
-                        {"nombre": "Spirit",  "estado": "avanza"},
-                        {"nombre": "BetBoom", "estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "3-1",
-                    "equipos": [
-                        {"nombre": "9z",      "estado": "avanza"},
-                        {"nombre": "G2",      "estado": "avanza"},
-                        {"nombre": "paiN",    "estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "3-2",
-                    "equipos": [
-                        {"nombre": "Astralis",    "estado": "avanza"},
-                        {"nombre": "Monte",       "estado": "avanza"},
-                        {"nombre": "Legacy",      "estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "2-3",
-                    "equipos": [
-                        {"nombre": "FUT",    "estado": "elimina"},
-                        {"nombre": "Heroic", "estado": "elimina"},
-                        {"nombre": "B8",     "estado": "elimina"},
-                    ]
-                },
-                {
-                    "record": "1-3",
-                    "equipos": [
-                        {"nombre": "GamerLegion", "estado": "elimina"},
-                        {"nombre": "M80",         "estado": "elimina"},
-                        {"nombre": "MIBR",        "estado": "elimina"},
-                    ]
-                },
-                {
-                    "record": "0-3",
-                    "equipos": [
-                        {"nombre": "BIG",    "estado": "elimina"},
-                        {"nombre": "Liquid", "estado": "elimina"},
-                    ]
-                },
-            ],
-            "partidos": [
-                {"r": 1, "e1": "Spirit",   "e2": "GamerLegion","res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "Astralis", "e2": "BIG",        "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "G2",       "e2": "Heroic",     "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "FUT",      "e2": "BetBoom",    "res": "0-2","fmt": "Bo1"},
-                {"r": 1, "e1": "Monte",    "e2": "B8",         "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "9z",       "e2": "Liquid",     "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "paiN",     "e2": "M80",        "res": "2-0","fmt": "Bo1"},
-                {"r": 1, "e1": "Legacy",   "e2": "SINNERS",    "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "Spirit",   "e2": "Astralis",   "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "G2",       "e2": "BetBoom",    "res": "0-2","fmt": "Bo1"},
-                {"r": 2, "e1": "Monte",    "e2": "9z",         "res": "0-2","fmt": "Bo1"},
-                {"r": 2, "e1": "paiN",     "e2": "Legacy",     "res": "0-2","fmt": "Bo1"},
-                {"r": 2, "e1": "GamerLegion","e2": "BIG",      "res": "0-2","fmt": "Bo1"},
-                {"r": 2, "e1": "Heroic",   "e2": "FUT",        "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "B8",       "e2": "Liquid",     "res": "2-0","fmt": "Bo1"},
-                {"r": 2, "e1": "M80",      "e2": "SINNERS",    "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "Spirit",   "e2": "9z",         "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "BetBoom",  "e2": "Legacy",     "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "Astralis", "e2": "BIG",        "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "Heroic",   "e2": "M80",        "res": "0-2","fmt": "Bo1"},
-                {"r": 3, "e1": "G2",       "e2": "Monte",      "res": "2-0","fmt": "Bo1"},
-                {"r": 3, "e1": "paiN",     "e2": "B8",         "res": "2-0","fmt": "Bo1"},
-                {"r": 4, "e1": "Spirit",   "e2": "BetBoom",    "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "Astralis", "e2": "G2",         "res": "0-2","fmt": "Bo3"},
-                {"r": 4, "e1": "9z",       "e2": "Legacy",     "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "M80",      "e2": "paiN",       "res": "0-2","fmt": "Bo3"},
-                {"r": 5, "e1": "Astralis", "e2": "BIG",        "res": "2-0","fmt": "Bo3"},
-                {"r": 5, "e1": "Monte",    "e2": "Heroic",     "res": "2-0","fmt": "Bo3"},
-            ]
-        },
+    datos_procesados = {}
+    
+    # Agrupo partidos por fase usando el tag "fase" del JSON
+    fases = {}
+    for p in partidos_raw:
+        fase = p["fase"]
+        if fase not in fases:
+            fases[fase] = []
+        fases[fase].append(p)
+        
+    # 2. Procesar cada fase segun si es suizo o playoofs
+    for nombre_fase, partidos_fase in fases.items():
+        if "Stage" in nombre_fase:  
+            datos_procesados[nombre_fase] = procesar_swiss(partidos_fase)
+        else: 
+            datos_procesados[nombre_fase] = _procesar_bracket(partidos_fase)
+            
+    return datos_procesados
 
-        # ── STAGE 3 ── 16 equipos (8 invitados + 8 de Stage 2), top 8 a Playoffs
-        "Stage 3 (Legends)": {
-            "tipo": "swiss",
-            "columnas": [
-                {
-                    "record": "3-0",
-                    "equipos": [
-                        {"nombre": "Falcons", "estado": "avanza"},
-                        {"nombre": "FURIA",   "estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "3-1",
-                    "equipos": [
-                        {"nombre": "Spirit",  "estado": "avanza"},
-                        {"nombre": "Aurora",  "estado": "avanza"},
-                        {"nombre": "BetBoom", "estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "3-2",
-                    "equipos": [
-                        {"nombre": "9z",      "estado": "avanza"},
-                        {"nombre": "G2",      "estado": "avanza"},
-                        {"nombre": "Vitality","estado": "avanza"},
-                    ]
-                },
-                {
-                    "record": "2-3",
-                    "equipos": [
-                        {"nombre": "NAVI",       "estado": "elimina"},
-                        {"nombre": "MongolZ",    "estado": "elimina"},
-                        {"nombre": "MOUZ",       "estado": "elimina"},
-                    ]
-                },
-                {
-                    "record": "1-3",
-                    "equipos": [
-                        {"nombre": "PARIVISION", "estado": "elimina"},
-                        {"nombre": "Astralis",   "estado": "elimina"},
-                        {"nombre": "paiN",       "estado": "elimina"},
-                    ]
-                },
-                {
-                    "record": "0-3",
-                    "equipos": [
-                        {"nombre": "B8",     "estado": "elimina"},
-                        {"nombre": "Legacy", "estado": "elimina"},
-                    ]
-                },
-            ],
-            "partidos": [
-                {"r": 1, "e1": "Vitality",   "e2": "9z",          "res": "0-2","fmt": "Bo3"},
-                {"r": 1, "e1": "NAVI",       "e2": "Astralis",    "res": "2-0","fmt": "Bo3"},
-                {"r": 1, "e1": "PARIVISION", "e2": "Monte",       "res": "2-0","fmt": "Bo3"},
-                {"r": 1, "e1": "Aurora",     "e2": "paiN",        "res": "2-0","fmt": "Bo3"},
-                {"r": 1, "e1": "Falcons",    "e2": "BetBoom",     "res": "0-2","fmt": "Bo3"},
-                {"r": 1, "e1": "MOUZ",       "e2": "Legacy",      "res": "2-0","fmt": "Bo3"},
-                {"r": 1, "e1": "FURIA",      "e2": "B8",          "res": "2-0","fmt": "Bo3"},
-                {"r": 1, "e1": "MongolZ",    "e2": "G2",          "res": "0-2","fmt": "Bo3"},
-                {"r": 2, "e1": "9z",         "e2": "PARIVISION",  "res": "2-0","fmt": "Bo3"},
-                {"r": 2, "e1": "BetBoom",    "e2": "MongolZ",     "res": "2-0","fmt": "Bo3"},
-                {"r": 2, "e1": "NAVI",       "e2": "Aurora",      "res": "0-2","fmt": "Bo3"},
-                {"r": 2, "e1": "FURIA",      "e2": "MOUZ",        "res": "2-0","fmt": "Bo3"},
-                {"r": 2, "e1": "Vitality",   "e2": "Astralis",    "res": "2-0","fmt": "Bo3"},
-                {"r": 2, "e1": "PARIVISION", "e2": "paiN",        "res": "2-0","fmt": "Bo3"},
-                {"r": 2, "e1": "Falcons",    "e2": "G2",          "res": "2-0","fmt": "Bo3"},
-                {"r": 2, "e1": "MOUZ",       "e2": "Monte",       "res": "2-0","fmt": "Bo3"},
-                {"r": 3, "e1": "9z",         "e2": "BetBoom",     "res": "0-2","fmt": "Bo3"},
-                {"r": 3, "e1": "Aurora",     "e2": "FURIA",       "res": "0-2","fmt": "Bo3"},
-                {"r": 3, "e1": "Vitality",   "e2": "Falcons",     "res": "0-2","fmt": "Bo3"},
-                {"r": 3, "e1": "NAVI",       "e2": "G2",          "res": "0-2","fmt": "Bo3"},
-                {"r": 3, "e1": "PARIVISION", "e2": "MOUZ",        "res": "0-2","fmt": "Bo3"},
-                {"r": 3, "e1": "MongolZ",    "e2": "Astralis",    "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "Falcons",    "e2": "FURIA",       "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "G2",         "e2": "NAVI",        "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "9z",         "e2": "MongolZ",     "res": "2-0","fmt": "Bo3"},
-                {"r": 4, "e1": "Aurora",     "e2": "9z",          "res": "2-0","fmt": "Bo3"},
-                {"r": 5, "e1": "PARIVISION", "e2": "Vitality",    "res": "0-2","fmt": "Bo3"},
-                {"r": 5, "e1": "MOUZ",       "e2": "BetBoom",     "res": "0-2","fmt": "Bo3"},
-                {"r": 5, "e1": "MongolZ",    "e2": "NAVI",        "res": "0-2","fmt": "Bo3"},
-                {"r": 5, "e1": "Astralis",   "e2": "paiN",        "res": "0-2","fmt": "Bo3"},
-            ]
-        },
 
-        # ── PLAYOFFS ── bracket eliminación directa
-        "Playoffs": {
-            "tipo": "bracket",
-            "cuartos": [
-                {"e1": "Aurora",  "e2": "BetBoom", "res": "2-0", "fecha": "18 Jun · 15:45", "fmt": "Bo3"},
-                {"e1": "FURIA",   "e2": "9z",      "res": "2-1", "fecha": "18 Jun · 21:00", "fmt": "Bo3"},
-                {"e1": "Spirit",  "e2": "G2",      "res": "2-1", "fecha": "19 Jun · 15:45", "fmt": "Bo3"},
-                {"e1": "Falcons", "e2": "Vitality","res": "2-1", "fecha": "19 Jun · 21:25", "fmt": "Bo3"},
-            ],
-            "semis": [
-                {"e1": "FURIA",   "e2": "Aurora",  "res": "2-0", "fecha": "20 Jun · 15:00", "fmt": "Bo3"},
-                {"e1": "Falcons", "e2": "Spirit",  "res": "2-1", "fecha": "20 Jun · 19:00", "fmt": "Bo3"},
-            ],
-            "final": [
-                {"e1": "Falcons", "e2": "FURIA",   "res": "3-0", "fecha": "21 Jun · 18:00", "fmt": "Bo5"},
-            ],
+
+def _procesar_bracket(partidos_fase):
+    # Ordenamos los partidos de la fase de eliminación cronológicamente
+    partidos_fase.sort(key=lambda x: x["fecha"])
+    
+    cuartos, semis, final = [], [], []
+    
+    for i, p in enumerate(partidos_fase):
+        res = p["resultado"]
+        s1, s2 = map(int, res.split("-"))
+        
+        # Determinamos si es BO3 o BO5 (Grand Final suele ser 3-0 o similar)
+        fmt = "BO3" if (s1 == 2 or s2 == 2) else "BO1"
+        if s1 == 3 or s2 == 3: 
+            fmt = "BO5"
+            
+        partido_ui = {
+            "e1": p["equipo1"],
+            "e2": p["equipo2"],
+            "res": p["resultado"],
+            "fecha": p["fecha"],
+            "fmt": fmt
         }
+        
+        # Asignación automática por orden (para un bracket de 8 equipos estándar)
+        if len(partidos_fase) >= 7:
+            if i < 4: cuartos.append(partido_ui)
+            elif i < 6: semis.append(partido_ui)
+            else: final.append(partido_ui)
+        else:
+            # Fallback por si la fase no está completa
+            if i < len(partidos_fase) - 3: cuartos.append(partido_ui)
+            elif i < len(partidos_fase) - 1: semis.append(partido_ui)
+            else: final.append(partido_ui)
+            
+    return {
+        "tipo": "bracket",
+        "cuartos": cuartos,
+        "semis": semis,
+        "final": final
     }
 
 
-# ==============================================================================
-# PANEL PRINCIPAL
-# ==============================================================================
 class PanelFixture(wx.Panel):
     def __init__(self, parent, datos=None):
         super().__init__(parent)
@@ -311,88 +100,111 @@ class PanelFixture(wx.Panel):
         titulo.SetForegroundColour(COLOR_NARANJA)
         titulo.SetFont(wx.Font(11, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
 
-        self.combo = wx.Choice(barra, choices=list(self.datos.keys()))
-        self.combo.SetSelection(0)
+        opciones_combo = list(self.datos.keys())
+        self.combo = wx.Choice(barra, choices=opciones_combo)
+        if opciones_combo:
+            self.combo.SetSelection(0)
         self.combo.SetMinSize((220, 28))
-
+        
+        #Boton PDF
+        btn_pdf = wx.Button(barra, label="Descargar PDF", size=(100, 45))
+        btn_pdf.Bind(wx.EVT_BUTTON, self.on_exportar)
+        
+        
         sizer_barra.Add(titulo, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 10)
+        sizer_barra.Add(btn_pdf, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 8)
         sizer_barra.Add(self.combo, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 8)
         barra.SetSizer(sizer_barra)
 
-        # Área scrolleable
-        self.scroll = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.HSCROLL)
-        self.scroll.SetScrollRate(12, 12)
-        self.scroll.SetBackgroundColour(COLOR_FONDO)
-        self.sizer_scroll = wx.BoxSizer(wx.VERTICAL)
-        self.scroll.SetSizer(self.sizer_scroll)
+        # Contenedor principal: se adapta al tamaño de la ventana con sizers
+        self.contenedor = wx.Panel(self)
+        self.contenedor.SetBackgroundColour(COLOR_FONDO)
+        self.sizer_contenedor = wx.BoxSizer(wx.VERTICAL)
+        self.contenedor.SetSizer(self.sizer_contenedor)
 
         sizer.Add(barra, 0, wx.EXPAND)
-        sizer.Add(self.scroll, 1, wx.EXPAND | wx.ALL, 6)
+        sizer.Add(self.contenedor, 1, wx.EXPAND | wx.ALL, 6)
         self.SetSizer(sizer)
 
-        self._mostrar(self.combo.GetString(0))
+        if opciones_combo:
+            self._mostrar(self.combo.GetString(0))
+        
         self.combo.Bind(wx.EVT_CHOICE, lambda e: self._mostrar(self.combo.GetString(self.combo.GetSelection())))
+        
+    def on_exportar(self, event):
+        seleccion = self.combo.GetStringSelection()
+        gestor = GestorJSON()
+        partidos_filtrados = gestor.obtener_partidos_por_fase(seleccion)
+    
+        with wx.FileDialog(self, "Guardar PDF", wildcard="PDF (*.pdf)|*.pdf",
+                       style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT) as dlg:
+            if dlg.ShowModal() == wx.ID_OK:
+                ruta = dlg.GetPath()
+                exportador = ExportadorPDF(ruta, partidos_filtrados)
+                exportador.exportar()
+                wx.MessageBox("PDF exportado correctamente", "Éxito", wx.OK | wx.ICON_INFORMATION)
 
-    # ──────────────────────────────────────────────
     def _mostrar(self, stage):
-        self.sizer_scroll.Clear(True)
-        datos = self.datos[stage]
+        self.sizer_contenedor.Clear(True)
+        datos = self.datos.get(stage, {})
 
-        if datos["tipo"] == "swiss":
+        if not datos:
+            return
+
+        if datos.get("tipo") == "swiss":
             self._renderizar_swiss(datos)
         else:
             self._renderizar_bracket(datos)
 
-        self.scroll.FitInside()
-        self.scroll.Scroll(0, 0)
-        self.scroll.Refresh()
-        self.scroll.Layout()
+        self.contenedor.Layout()
 
-    # ══════════════════════════════════════════════
-    # VISTA SWISS
-    # ══════════════════════════════════════════════
+    # Formato Suizo vista
     def _renderizar_swiss(self, datos):
         columnas  = datos["columnas"]
         partidos  = datos["partidos"]
-
-        # ── Sección superior: columnas de récords ──
-        lbl_rec = wx.StaticText(self.scroll, label="TABLA SWISS — RÉCORDS FINALES")
+        lbl_rec = wx.StaticText(self.contenedor, label="TABLA SWISS — RÉCORDS FINALES")
         lbl_rec.SetForegroundColour(COLOR_NARANJA)
         lbl_rec.SetFont(wx.Font(9, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
-        self.sizer_scroll.Add(lbl_rec, 0, wx.LEFT | wx.TOP | wx.BOTTOM, 10)
+        self.sizer_contenedor.Add(lbl_rec, 0, wx.LEFT | wx.TOP | wx.BOTTOM, 10)
 
         sizer_cols = wx.BoxSizer(wx.HORIZONTAL)
 
         for col in columnas:
-            sizer_cols.Add(self._columna_swiss(col), 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 4)
+            sizer_cols.Add(self._columna_swiss(self.contenedor, col), 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 4)
 
-        self.sizer_scroll.Add(sizer_cols, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 6)
+        self.sizer_contenedor.Add(sizer_cols, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 6)
 
-        # ── Separador ──
-        sep = wx.StaticLine(self.scroll)
-        self.sizer_scroll.Add(sep, 0, wx.EXPAND | wx.ALL, 10)
+        sep = wx.StaticLine(self.contenedor)
+        self.sizer_contenedor.Add(sep, 0, wx.EXPAND | wx.ALL, 10)
 
-        # ── Sección inferior: resultados por ronda ──
-        lbl_par = wx.StaticText(self.scroll, label="RESULTADOS POR RONDA")
+        lbl_par = wx.StaticText(self.contenedor, label="RESULTADOS POR RONDA")
         lbl_par.SetForegroundColour(COLOR_NARANJA)
         lbl_par.SetFont(wx.Font(9, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
-        self.sizer_scroll.Add(lbl_par, 0, wx.LEFT | wx.BOTTOM, 10)
+        self.sizer_contenedor.Add(lbl_par, 0, wx.LEFT | wx.BOTTOM, 10)
+
+        scroll_rondas = wx.ScrolledWindow(self.contenedor, style=wx.VSCROLL)
+        scroll_rondas.SetScrollRate(0, 12)
+        scroll_rondas.SetBackgroundColour(COLOR_FONDO)
+        sizer_rondas = wx.BoxSizer(wx.VERTICAL)
+        scroll_rondas.SetSizer(sizer_rondas)
 
         rondas = {}
         for p in partidos:
             rondas.setdefault(p["r"], []).append(p)
 
         for num_r, lista in sorted(rondas.items()):
-            self._agregar_ronda(num_r, lista)
+            self._agregar_ronda(scroll_rondas, sizer_rondas, num_r, lista)
 
-    def _columna_swiss(self, col):
-        """Una columna del swiss: encabezado de récord + tarjetas de equipos."""
+        scroll_rondas.FitInside()
+
+        self.sizer_contenedor.Add(scroll_rondas, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 6)
+
+    def _columna_swiss(self, parent, col):
         record  = col["record"]
         equipos = col["equipos"]
 
-        # Determinar color de columna según si avanzan o se eliminan
-        avanza_todos  = all(e["estado"] == "avanza"  for e in equipos)
-        elimina_todos = all(e["estado"] == "elimina" for e in equipos)
+        avanza_todos  = all(e["estado"] == "avanza"  for e in equipos) if equipos else False
+        elimina_todos = all(e["estado"] == "elimina" for e in equipos) if equipos else False
 
         if avanza_todos:
             color_header = "#1a4020"
@@ -404,11 +216,10 @@ class PanelFixture(wx.Panel):
             color_header = COLOR_HEADER
             color_texto_h = COLOR_TEXTO
 
-        contenedor = wx.Panel(self.scroll)
+        contenedor = wx.Panel(parent)
         contenedor.SetBackgroundColour(COLOR_COL_BG)
         sizer = wx.BoxSizer(wx.VERTICAL)
 
-        # Header de la columna
         hdr = wx.Panel(contenedor)
         hdr.SetBackgroundColour(color_header)
         sizer_hdr = wx.BoxSizer(wx.HORIZONTAL)
@@ -419,7 +230,6 @@ class PanelFixture(wx.Panel):
         hdr.SetSizer(sizer_hdr)
         sizer.Add(hdr, 0, wx.EXPAND)
 
-        # Tarjetas de equipos
         for eq in equipos:
             tarjeta = self._tarjeta_equipo(contenedor, eq)
             sizer.Add(tarjeta, 0, wx.EXPAND | wx.ALL, 3)
@@ -429,27 +239,19 @@ class PanelFixture(wx.Panel):
         return contenedor
 
     def _tarjeta_equipo(self, parent, equipo):
-        """Rectángulo con el nombre del equipo coloreado según su estado."""
         estado = equipo["estado"]
 
         if estado == "avanza":
-            bg     = COLOR_AVANZA
-            fg     = COLOR_TEXTO_AVANZA
-            borde  = COLOR_BORDE_AVANZA
+            bg, fg, borde = COLOR_AVANZA, COLOR_TEXTO_AVANZA, COLOR_BORDE_AVANZA
         elif estado == "elimina":
-            bg     = COLOR_ELIMINA
-            fg     = COLOR_TEXTO_ELIMINA
-            borde  = COLOR_BORDE_ELIMINA
+            bg, fg, borde = COLOR_ELIMINA, COLOR_TEXTO_ELIMINA, COLOR_BORDE_ELIMINA
         else:
-            bg     = COLOR_NEUTRO
-            fg     = COLOR_TEXTO_NEUTRO
-            borde  = COLOR_BORDE_NEUTRO
+            bg, fg, borde = COLOR_NEUTRO, COLOR_TEXTO_NEUTRO, COLOR_BORDE_NEUTRO
 
         panel = wx.Panel(parent, style=wx.BORDER_SIMPLE)
         panel.SetBackgroundColour(bg)
         sizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        # Indicador de estado (barra lateral)
         barra_lat = wx.Panel(panel)
         barra_lat.SetBackgroundColour(borde)
         barra_lat.SetMinSize((4, -1))
@@ -458,7 +260,6 @@ class PanelFixture(wx.Panel):
         lbl.SetForegroundColour(fg)
         lbl.SetFont(wx.Font(9, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
 
-        # Ícono de estado
         icono = "▲" if estado == "avanza" else ("▼" if estado == "elimina" else "●")
         lbl_icono = wx.StaticText(panel, label=f"{icono} ")
         lbl_icono.SetForegroundColour(fg)
@@ -470,20 +271,18 @@ class PanelFixture(wx.Panel):
         panel.SetSizer(sizer)
         return panel
 
-    def _agregar_ronda(self, num_ronda, partidos):
-        """Encabezado de ronda + filas de partidos."""
-        lbl_r = wx.StaticText(self.scroll, label=f"  Ronda {num_ronda}")
+    def _agregar_ronda(self, parent, sizer_destino, num_ronda, partidos):
+        lbl_r = wx.StaticText(parent, label=f"  Ronda {num_ronda}")
         lbl_r.SetForegroundColour(COLOR_SUBTEXTO)
         lbl_r.SetFont(wx.Font(8, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
-        self.sizer_scroll.Add(lbl_r, 0, wx.TOP | wx.BOTTOM, 4)
+        sizer_destino.Add(lbl_r, 0, wx.TOP | wx.BOTTOM, 4)
 
         for i, p in enumerate(partidos):
-            fila = self._fila_partido(p, i)
-            self.sizer_scroll.Add(fila, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 2)
+            fila = self._fila_partido(parent, p, i)
+            sizer_destino.Add(fila, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 2)
 
-    def _fila_partido(self, p, indice):
-        """Fila individual de un partido en la sección de resultados."""
-        fila = wx.Panel(self.scroll)
+    def _fila_partido(self, parent, p, indice):
+        fila = wx.Panel(parent)
         fila.SetBackgroundColour(COLOR_TARJETA if indice % 2 == 0 else COLOR_TARJETA_ALT)
         sizer = wx.BoxSizer(wx.HORIZONTAL)
 
@@ -509,24 +308,22 @@ class PanelFixture(wx.Panel):
         fila.SetSizer(sizer)
         return fila
 
-    # ══════════════════════════════════════════════
-    # VISTA BRACKET (Playoffs)
-    # ══════════════════════════════════════════════
+    # Bracket playoff views
     def _renderizar_bracket(self, datos):
         sizer_bracket = wx.BoxSizer(wx.HORIZONTAL)
 
-        col_qf = self._columna_bracket("CUARTOS DE FINAL", datos["cuartos"])
-        col_sf = self._columna_bracket("SEMIFINALES",      datos["semis"])
-        col_gf = self._columna_bracket("GRAN FINAL  🏆",  datos["final"])
+        col_qf = self._columna_bracket(self.contenedor, "CUARTOS DE FINAL", datos.get("cuartos", []))
+        col_sf = self._columna_bracket(self.contenedor, "SEMIFINALES",      datos.get("semis", []))
+        col_gf = self._columna_bracket(self.contenedor, "GRAN FINAL  🏆",  datos.get("final", []))
 
         sizer_bracket.Add(col_qf, 2, wx.EXPAND | wx.ALL, 6)
         sizer_bracket.Add(col_sf, 2, wx.EXPAND | wx.ALL, 6)
         sizer_bracket.Add(col_gf, 2, wx.EXPAND | wx.ALL, 6)
 
-        self.sizer_scroll.Add(sizer_bracket, 1, wx.EXPAND)
+        self.sizer_contenedor.Add(sizer_bracket, 1, wx.EXPAND)
 
-    def _columna_bracket(self, titulo, partidos):
-        contenedor = wx.Panel(self.scroll)
+    def _columna_bracket(self, parent, titulo, partidos):
+        contenedor = wx.Panel(parent)
         contenedor.SetBackgroundColour(COLOR_FONDO)
         sizer = wx.BoxSizer(wx.VERTICAL)
 
@@ -592,8 +389,3 @@ class PanelFixture(wx.Panel):
         sizer.Add(pie,  0, wx.EXPAND)
         tarjeta.SetSizer(sizer)
         return tarjeta
-    
-
-
-
-    

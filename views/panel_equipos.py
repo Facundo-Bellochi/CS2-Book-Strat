@@ -22,10 +22,11 @@ class PanelEquipos(wx.Panel):
         self.imagen = wx.StaticBitmap(self)
 
         # Información jugador
-        self.lbl_nickname = wx.StaticText(self, label="Nickname:")
-        self.lbl_nombre = wx.StaticText(self, label="Nombre real:")
-        self.lbl_pais = wx.StaticText(self, label="País:")
-        self.lbl_rol = wx.StaticText(self, label="Rol:")
+        self.tabla_jugadores = wx.ListCtrl(self, style=wx.LC_REPORT | wx.BORDER_SUNKEN)
+        self.tabla_jugadores.InsertColumn(0, "Nickname", width=120)
+        self.tabla_jugadores.InsertColumn(1, "Nombre Real", width=180)
+        self.tabla_jugadores.InsertColumn(2, "País", width=120)
+        self.tabla_jugadores.InsertColumn(3, "Rol", width=100)
 
         # eventos
         self.selector_tipo.Bind (wx.EVT_CHOICE, self.cambiar_tipo)
@@ -35,11 +36,9 @@ class PanelEquipos(wx.Panel):
         sizer = wx.BoxSizer (wx.VERTICAL)
         sizer.Add(self.selector_tipo, 0, wx.ALL | wx.EXPAND, 10)
         sizer.Add(self.selector_equipo, 0, wx.ALL | wx.EXPAND, 10)
-        sizer.Add(self.imagen, 0, wx.ALL | wx.ALIGN_CENTER, 10)
-        sizer.Add(self.lbl_nickname, 0, wx.ALL, 5)
-        sizer.Add(self.lbl_nombre, 0, wx.ALL, 5)
-        sizer.Add(self.lbl_pais, 0, wx.ALL, 5)
-        sizer.Add(self.lbl_rol, 0, wx.ALL, 5)
+        #sizer.Add(self.imagen, 0, wx.ALL | wx.ALIGN_CENTER, 10)
+        sizer.Add(self.tabla_jugadores, 1, wx.EXPAND)
+        
         self.SetSizer(sizer)
 
     def cargar_datos(self):
@@ -61,13 +60,12 @@ class PanelEquipos(wx.Panel):
         if posicion == wx.NOT_FOUND:
             return
         equipo = self.datos["equipos"][posicion]
-        jugador = equipo["jugadores"][0]
-
-        self.lbl_nickname.SetLabel(f"Nickname: {jugador['nickname']}")
-        self.lbl_nombre.SetLabel(f"Nombre real: {jugador['nombre_real']}")
-        self.lbl_pais.SetLabel(f"País: {jugador['pais']}")
-        self.lbl_rol.SetLabel(f"Rol: {jugador['rol']}")
-        self.cargar_imagen(jugador["foto"])
+        self.tabla_jugadores.DeleteAllItems()
+        for jugador in equipo["jugadores"]:
+            fila = self.tabla_jugadores.InsertItem(self.tabla_jugadores.GetItemCount(), jugador["nickname"])
+            self.tabla_jugadores.SetItem(fila, 1, jugador["nombre_real"])
+            self.tabla_jugadores.SetItem(fila, 2, jugador["pais"])
+            self.tabla_jugadores.SetItem(fila, 3, jugador["rol"])
 
     def cargar_imagen(self, ruta):
         if not os.path.exists(ruta):
@@ -79,8 +77,26 @@ class PanelEquipos(wx.Panel):
 
     def cambiar_tipo(self, event):
         opcion = self.selector_tipo.GetStringSelection()
-        if opcion == "historial de Campeones":
-            wx.MessageBox("acá se muestra el historial de campeones", "historial")
+        if opcion == "Historial de Campeones":
+            self.tabla_jugadores.ClearAll()
+            self.selector_equipo.Hide()
+            self.tabla_jugadores.InsertColumn(0, "Año", width=80)
+            self.tabla_jugadores.InsertColumn(1, "Torneo", width=300)
+            self.tabla_jugadores.InsertColumn(2, "Equipo", width=150)
+            for equipos in self.datos["historial_campeones"]:
+                fila = self.tabla_jugadores.InsertItem(self.tabla_jugadores.GetItemCount(), str(equipos["año"]))
+                self.tabla_jugadores.SetItem(fila, 1, equipos["torneo"])
+                self.tabla_jugadores.SetItem(fila, 2, equipos["equipo"])
+        else:
+            self.selector_equipo.Show()
+            self.tabla_jugadores.ClearAll()
+            self.tabla_jugadores.InsertColumn(0, "Nickname", width=120)
+            self.tabla_jugadores.InsertColumn(1, "Nombre Real", width=180)
+            self.tabla_jugadores.InsertColumn(2, "País", width=120)
+            self.tabla_jugadores.InsertColumn(3, "Rol", width=100)
+            self.selector_equipo.Show()
+            self.cargar_equipos()
+                
 # Ventana solo para probar
 '''
 class VentanaPrueba(wx.Frame):
