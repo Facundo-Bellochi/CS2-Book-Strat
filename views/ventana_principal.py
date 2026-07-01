@@ -15,13 +15,14 @@ class DialogoConfiguracion(wx.Dialog):
         self.SetBackgroundColour(COLOR_FONDO)
         gestor = GestorJSON()
         equipos = gestor.obtener_equipos()
-        nombres = [equipo["nombre"] for equipo in equipos]
+        nombres = ["-- Elegi tu equipo --"] + [equipo["nombre"] for equipo in equipos]
   
             
         sizer = wx.BoxSizer(wx.VERTICAL)
         
         sizer.Add(wx.StaticText(self, label="Cambiar Equipo Favorito:"), 0, wx.ALL, 10)
         self.selector_equipo = wx.Choice(self, choices=nombres)
+        self.selector_equipo.SetSelection(0)
         sizer.Add(self.selector_equipo, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 10)
         
         sizer.Add(wx.StaticText(self, label="Foto de Perfil:"), 0, wx.ALL, 10)
@@ -91,7 +92,6 @@ class VentanaPrincipal(wx.Frame):
         barra.SetSizer(barra_sizer)
         self.main_sizer.Add(barra, 0, wx.EXPAND)
 
-    # --- NUEVOS MÉTODOS PARA NAVEGACIÓN ---
     def cambiar_panel(self, nuevo_panel_clase):
         # Destruimos el panel viejo para liberar recursos y limpiar el contenedor
         if self.panel_actual:
@@ -122,6 +122,11 @@ class VentanaPrincipal(wx.Frame):
         diag = DialogoConfiguracion(self)
         if diag.ShowModal() == wx.ID_OK:
             equipo_elegido = diag.selector_equipo.GetStringSelection()
+            if equipo_elegido != "Selecciona tu equipo":
+                gestor = GestorJSON()
+                gestor.actualizar_usuario(self.usuario.nombre, {"equipo_favorito": equipo_elegido})
+                self.usuario.equipo_favorito = equipo_elegido
+                self.mostrar_inicio(None)
             gestor = GestorJSON()
             gestor.actualizar_usuario(self.usuario.nombre, {"equipo_favorito": equipo_elegido})
             self.usuario.equipo_favorito = equipo_elegido

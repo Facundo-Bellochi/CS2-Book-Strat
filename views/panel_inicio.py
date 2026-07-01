@@ -43,7 +43,7 @@ class PanelInicio(wx.Panel):
         fuente_partido = wx.Font(14, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         fuente_fase = wx.Font(12, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_MEDIUM)
         
-        lbl_fase = wx.StaticText(self, label=f"Fase: {partido_destacado["fase"]}")
+        lbl_fase = wx.StaticText(self, label=f"Fase: {partido_destacado['fase']}")
         lbl_fase.SetForegroundColour(COLOR_SUBTEXTO)
         lbl_fase.SetFont(fuente_fase)
         lbl_partido = wx.StaticText(self, label=f'{partido_destacado["equipo1"]}  {partido_destacado["resultado"]}  {partido_destacado["equipo2"]}')
@@ -80,46 +80,57 @@ class PanelInicio(wx.Panel):
     def cargar_equipo_favorito(self):
         gestor = GestorJSON()
         equipo_favorito = self.usuario.equipo_favorito
-        if not equipo_favorito:
-        # mostrar "No tenés equipo favorito" 
-            lbl_nombre = wx.StaticText(self.bloque_equipos, label="No tenes equipo favorito seleccionado")
-            
-            return lbl_nombre
-        else:
-            buscar_equipo = gestor.buscar_equipo(equipo_favorito)
-            
-            fuente_nombre = wx.Font(14, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
-            
-            lbl_nombre = wx.StaticText(self.bloque_equipos, label=buscar_equipo["nombre"])
-            lbl_nombre.SetForegroundColour(COLOR_NARANJA)
-            lbl_nombre.SetFont(fuente_nombre)
-            self.box_sizer2.Add(lbl_nombre, 0, wx.ALL, 5)
-            
-            
-            lbl_pais = wx.StaticText(self.bloque_equipos, label=buscar_equipo["pais"])
-            lbl_pais.SetForegroundColour(COLOR_SUBTEXTO)
-            self.box_sizer2.Add(lbl_pais, 0, wx.ALL, 5)
-            
-            
-            lbl_ranking = wx.StaticText(self.bloque_equipos, label=str(buscar_equipo["ranking"]))
-            lbl_ranking.SetForegroundColour(COLOR_SUBTEXTO)
-            self.box_sizer2.Add(lbl_ranking, 0, wx.ALL, 5)
-            
-            
-            nicknames = " · ".join(j["nickname"] for j in buscar_equipo["jugadores"])
-            lbl_jugadores = wx.StaticText(self.bloque_equipos, label=nicknames)
-            lbl_jugadores.SetForegroundColour(COLOR_TEXTO)
-            self.box_sizer2.Add(lbl_jugadores, 0, wx.ALL, 5)
-            for jugador in buscar_equipo["jugadores"]:
-                jugador["nickname"]
-                jugador["rol"]
-            nicknames = " · ".join(j["nickname"] for j in buscar_equipo["jugadores"])
-            
-            '''ruta_logo = buscar_equipo["logo"]
-            imagen = wx.Image(ruta_logo, wx.BITMAP_TYPE_ANY).Scale(80, 80)
+        if not equipo_favorito or equipo_favorito == "-- Elegi tu equipo --":
+            lbl_sin_equipo = wx.StaticText(self.bloque_equipos, label="No tenés equipo favorito seleccionado")
+            lbl_sin_equipo.SetForegroundColour(COLOR_SUBTEXTO)
+            self.box_sizer2.Add(lbl_sin_equipo, 0, wx.ALL | wx.ALIGN_CENTER, 10)
+            return
+    
+        buscar_equipo = gestor.buscar_equipo(equipo_favorito)
+    
+        sizer_header = wx.BoxSizer(wx.HORIZONTAL)
+    
+        # Logo
+        if buscar_equipo.get("logo"):
+            imagen = wx.Image(buscar_equipo["logo"], wx.BITMAP_TYPE_ANY).Scale(60, 60)
             bitmap = wx.StaticBitmap(self.bloque_equipos, bitmap=wx.Bitmap(imagen))
-            self.box_sizer2.Add(bitmap, 0, wx.ALIGN_CENTER | wx.ALL, 5)'''
-            
-            
-'''        lbl_jugadores = wx.StaticText(self.bloque_equipos, label=nicknames)
-        self.box_sizer2.Add(lbl_jugadores)'''
+            sizer_header.Add(bitmap, 0, wx.ALL, 8)
+    
+        # Nombre del equipo
+        lbl_nombre = wx.StaticText(self.bloque_equipos, label=buscar_equipo["nombre"])
+        fuente_nombre = wx.Font(14, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
+        lbl_nombre.SetFont(fuente_nombre)
+        lbl_nombre.SetForegroundColour(COLOR_NARANJA)
+        sizer_header.Add(lbl_nombre, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 10)
+    
+        self.box_sizer2.Add(sizer_header, 0, wx.EXPAND | wx.ALL, 5)
+    
+        # Ranking y país
+        
+        fuente_ranking = wx.Font(12, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_MEDIUM)
+        
+        lbl_ranking = wx.StaticText(self.bloque_equipos, label=f'Ranking: #{buscar_equipo["ranking"]}')
+        lbl_ranking.SetForegroundColour(COLOR_SUBTEXTO)
+        lbl_ranking.SetFont(fuente_ranking)
+        self.box_sizer2.Add(lbl_ranking, 0, wx.LEFT | wx.BOTTOM, 15)
+    
+        lbl_pais = wx.StaticText(self.bloque_equipos, label=f'Region: {buscar_equipo["pais"]}')
+        lbl_pais.SetForegroundColour(COLOR_SUBTEXTO)
+        lbl_pais.SetFont(fuente_ranking)
+        self.box_sizer2.Add(lbl_pais, 0, wx.LEFT | wx.BOTTOM, 15)
+    
+        # Título jugadores + separador
+        lbl_jugadores_titulo = wx.StaticText(self.bloque_equipos, label="Jugadores")
+        fuente_sub = wx.Font(11, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
+        lbl_jugadores_titulo.SetFont(fuente_sub)
+        lbl_jugadores_titulo.SetForegroundColour(COLOR_TEXTO)
+        self.box_sizer2.Add(lbl_jugadores_titulo, 0, wx.LEFT | wx.TOP, 15)
+    
+        linea = wx.StaticLine(self.bloque_equipos)
+        self.box_sizer2.Add(linea, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 15)
+    
+        # Lista de jugadores
+        for jugador in buscar_equipo["jugadores"]:
+            lbl_jugador = wx.StaticText(self.bloque_equipos, label=f'  {jugador["nickname"]}')
+            lbl_jugador.SetForegroundColour(COLOR_TEXTO)
+            self.box_sizer2.Add(lbl_jugador, 0, wx.LEFT | wx.BOTTOM, 10)

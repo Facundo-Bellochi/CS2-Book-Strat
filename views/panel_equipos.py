@@ -13,10 +13,19 @@ class PanelEquipos(wx.Panel):
         self.cargar_datos()
 
     def crear_componentes(self):
+        titulo = wx.StaticText(self, label="EQUIPOS PARTICIPANTES")
+        fuente_titulo = wx.Font(14, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
+        titulo.SetFont(fuente_titulo)
+        titulo.SetForegroundColour(COLOR_NARANJA)
+        
         self.selector_tipo = wx.Choice(self, choices=["Equipos Actuales","Historial de Campeones"])
         self.selector_tipo.SetSelection(0)
+        self.selector_tipo.SetBackgroundColour(COLOR_BOTON)
+        self.selector_tipo.SetForegroundColour(COLOR_TEXTO)
 
-        self.selector_equipo = wx.Choice(self)
+        self.selector_equipo = wx.Choice(self, choices=["Seleccionar Equipo"])
+        self.selector_equipo.SetBackgroundColour(COLOR_BOTON)
+        self.selector_equipo.SetForegroundColour(COLOR_TEXTO)
 
         # Foto jugador
         self.imagen = wx.StaticBitmap(self)
@@ -27,6 +36,8 @@ class PanelEquipos(wx.Panel):
         self.tabla_jugadores.InsertColumn(1, "Nombre Real", width=180)
         self.tabla_jugadores.InsertColumn(2, "País", width=120)
         self.tabla_jugadores.InsertColumn(3, "Rol", width=100)
+        self.tabla_jugadores.SetBackgroundColour(COLOR_TARJETA)
+        self.tabla_jugadores.SetForegroundColour(COLOR_TEXTO)
 
         # eventos
         self.selector_tipo.Bind (wx.EVT_CHOICE, self.cambiar_tipo)
@@ -34,8 +45,9 @@ class PanelEquipos(wx.Panel):
         
         # layout
         sizer = wx.BoxSizer (wx.VERTICAL)
-        sizer.Add(self.selector_tipo, 0, wx.ALL | wx.EXPAND, 10)
-        sizer.Add(self.selector_equipo, 0, wx.ALL | wx.EXPAND, 10)
+        sizer.Add(titulo, 0, wx.ALL, 15)
+        sizer.Add(self.selector_tipo, 0, wx.ALL | wx.EXPAND, 15)
+        sizer.Add(self.selector_equipo, 0, wx.ALL | wx.EXPAND, 15)
         #sizer.Add(self.imagen, 0, wx.ALL | wx.ALIGN_CENTER, 10)
         sizer.Add(self.tabla_jugadores, 1, wx.EXPAND)
         
@@ -97,16 +109,7 @@ class PanelEquipos(wx.Panel):
             self.selector_equipo.Show()
             self.cargar_equipos()
                 
-# Ventana solo para probar
-'''
-class VentanaPrueba(wx.Frame):
-    def __init__(self):
-        super().__init__(parent=None,title="CS2 Major Tracker - Equipos")
-        PanelEquipos(self)
-        self.Centre()
-        self.Show()'''
 
 if __name__ == "__main__":
     app = wx.App()
-    '''ventana = VentanaPrueba()'''
     app.MainLoop()

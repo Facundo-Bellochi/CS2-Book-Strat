@@ -4,6 +4,7 @@
       "nombre": "Spirit",
       "pais": "Europa",
       "ranking": 1,
+      "logo": "assets/spirit.png",
       "jugadores": [
         {
           "nickname": "sh1ro",
@@ -89,6 +90,7 @@
       "nombre": "Vitality",
       "pais": "Europa",
       "ranking": 3,
+      "logo": "assets/vitality.png",
       "jugadores": [
         {
           "nickname": "apEX",
@@ -131,6 +133,7 @@
       "nombre": "Natus Vincere",
       "pais": "Europa",
       "ranking": 4,
+      "logo": "assets/navi.png",
       "jugadores": [
         {
           "nickname": "Aleksib",
@@ -216,6 +219,7 @@
       "nombre": "MOUZ",
       "pais": "Europa",
       "ranking": 6,
+      "logo": "assets/mouz.png",
       "jugadores": [
         {
           "nickname": "torzsi",
@@ -258,6 +262,7 @@
       "nombre": "Legacy",
       "pais": "Américas",
       "ranking": 7,
+      "logo": "assets/legacy.png",
       "jugadores": [
         {
           "nickname": "arT",
@@ -300,6 +305,7 @@
       "nombre": "Aurora",
       "pais": "Europa",
       "ranking": 8,
+      "logo": "assets/aurora.png",
       "jugadores": [
         {
           "nickname": "MAJ3R",
@@ -342,6 +348,7 @@
       "nombre": "G2",
       "pais": "Europa",
       "ranking": 9,
+      "logo": "assets/g2.png",
       "jugadores": [
         {
           "nickname": "huNter-",
@@ -384,6 +391,7 @@
       "nombre": "BetBoom",
       "pais": "Europa",
       "ranking": 10,
+      "logo": "assets/betboom.png",
       "jugadores": [
         {
           "nickname": "Boombl4",
@@ -426,6 +434,7 @@
       "nombre": "FUT",
       "pais": "Europa",
       "ranking": 11,
+      "logo": "assets/fut.png",
       "jugadores": [
         {
           "nickname": "dem0n",
@@ -468,6 +477,7 @@
       "nombre": "9z",
       "pais": "Américas",
       "ranking": 12,
+      "logo": "assets/9z.png",
       "jugadores": [
         {
           "nickname": "max",
@@ -510,6 +520,7 @@
       "nombre": "The MongolZ",
       "pais": "Asia",
       "ranking": 13,
+      "logo": "assets/themongolz.png",
       "jugadores": [
         {
           "nickname": "bLitz",
@@ -552,6 +563,7 @@
       "nombre": "B8",
       "pais": "Europa",
       "ranking": 14,
+      "logo": "assets/b8.png",
       "jugadores": [
         {
           "nickname": "alex666",
@@ -594,6 +606,7 @@
       "nombre": "Astralis",
       "pais": "Europa",
       "ranking": 15,
+      "logo": "assets/astralis.png",
       "jugadores": [
         {
           "nickname": "HooXi",
@@ -636,6 +649,7 @@
       "nombre": "GamerLegion",
       "pais": "Europa",
       "ranking": 16,
+      "logo": "assets/gamerlegion.png",
       "jugadores": [
         {
           "nickname": "Snax",
@@ -678,6 +692,7 @@
       "nombre": "Monte",
       "pais": "Europa",
       "ranking": 17,
+      "logo": "assets/monte.png",
       "jugadores": [
         {
           "nickname": "Rainwaker",
@@ -720,6 +735,7 @@
       "nombre": "MIBR",
       "pais": "Américas",
       "ranking": 18,
+      "logo": "assets/mibr.png",
       "jugadores": [
         {
           "nickname": "LNZ",
@@ -762,6 +778,7 @@
       "nombre": "PARIVISION",
       "pais": "Europa",
       "ranking": 19,
+      "logo": "assets/paravision.png",
       "jugadores": [
         {
           "nickname": "Jame",
@@ -804,6 +821,7 @@
       "nombre": "magic",
       "pais": "Europa",
       "ranking": 20,
+      "logo": "assets/falcons.png",
       "jugadores": [
         {
           "nickname": "MaSvAl",
@@ -846,6 +864,7 @@
       "nombre": "paiN",
       "pais": "Américas",
       "ranking": 21,
+      "logo": "assets/pain.png",
       "jugadores": [
         {
           "nickname": "vsm",
@@ -888,6 +907,7 @@
       "nombre": "TYLOO",
       "pais": "Asia",
       "ranking": 22,
+      "logo": "assets/tyloo.png",
       "jugadores": [
         {
           "nickname": "JamYoung",
@@ -930,6 +950,7 @@
       "nombre": "FaZe",
       "pais": "Europa",
       "ranking": 23,
+      "logo": "assets/falcons.png",
       "jugadores": [
         {
           "nickname": "frozen",
@@ -972,6 +993,7 @@
       "nombre": "M80",
       "pais": "Américas",
       "ranking": 24,
+      "logo": "assets/m80.png",
       "jugadores": [
         {
           "nickname": "slaxz-",
@@ -1014,6 +1036,7 @@
       "nombre": "BIG",
       "pais": "Europa",
       "ranking": 25,
+      "logo": "assets/big.png",
       "jugadores": [
         {
           "nickname": "tabseN",
@@ -1056,6 +1079,7 @@
       "nombre": "Ninjas in Pyjamas",
       "pais": "Europa",
       "ranking": 26,
+      "logo": "assets/falcons.png",
       "jugadores": [
         {
           "nickname": "Snappi",
@@ -1098,6 +1122,7 @@
       "nombre": "Inner Circle",
       "pais": "Europa",
       "ranking": 27,
+      "logo": "assets/falcons.png",
       "jugadores": [
         {
           "nickname": "cptkurtka023",
@@ -1140,6 +1165,7 @@
       "nombre": "Alliance",
       "pais": "Europa",
       "ranking": 28,
+      "logo": "assets/falcons.png",
       "jugadores": [
         {
           "nickname": "twist",
@@ -1182,6 +1208,7 @@
       "nombre": "Lynn Vision",
       "pais": "Asia",
       "ranking": 29,
+      "logo": "assets/lynn.png",
       "jugadores": [
         {
           "nickname": "Westmelon",
@@ -1224,6 +1251,7 @@
       "nombre": "Wildcard",
       "pais": "Américas",
       "ranking": 30,
+      "logo": "assets/falcons.png",
       "jugadores": [
         {
           "nickname": "nEMANHA",

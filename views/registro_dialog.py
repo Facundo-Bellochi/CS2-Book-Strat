@@ -9,8 +9,6 @@ class RegistroDialog(wx.Dialog):
         self.SetBackgroundColour(COLOR_FONDO)
         panel = wx.Panel(self)
         panel.SetBackgroundColour(COLOR_FONDO)
-       # panel = wx.Panel(self)
-        #panel.SetBackgroundColour(wx.Colour(30, 30, 30))
         
         fuente_labels = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         fuente_botones = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
