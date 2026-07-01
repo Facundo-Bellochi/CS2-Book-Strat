@@ -431,7 +431,7 @@
       ]
     },
     {
-      "nombre": "FUT",
+      "nombre": "FUT Esports",
       "pais": "Europa",
       "ranking": 11,
       "logo": "assets/fut.png",
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "nombre": "9z",
+      "nombre": "9z Team",
       "pais": "Américas",
       "ranking": 12,
       "logo": "assets/9z.png",
@@ -818,10 +818,10 @@
       ]
     },
     {
-      "nombre": "magic",
+      "nombre": "Magic",
       "pais": "Europa",
       "ranking": 20,
-      "logo": "assets/falcons.png",
+      "logo": "assets/magic.png",
       "jugadores": [
         {
           "nickname": "MaSvAl",
@@ -861,7 +861,7 @@
       ]
     },
     {
-      "nombre": "paiN",
+      "nombre": "paiN Gaming",
       "pais": "Américas",
       "ranking": 21,
       "logo": "assets/pain.png",
@@ -950,7 +950,7 @@
       "nombre": "FaZe",
       "pais": "Europa",
       "ranking": 23,
-      "logo": "assets/falcons.png",
+      "logo": "assets/faze.png",
       "jugadores": [
         {
           "nickname": "frozen",
@@ -1079,7 +1079,7 @@
       "nombre": "Ninjas in Pyjamas",
       "pais": "Europa",
       "ranking": 26,
-      "logo": "assets/falcons.png",
+      "logo": "assets/ninjas.png",
       "jugadores": [
         {
           "nickname": "Snappi",
@@ -1122,7 +1122,7 @@
       "nombre": "Inner Circle",
       "pais": "Europa",
       "ranking": 27,
-      "logo": "assets/falcons.png",
+      "logo": "assets/inner.png",
       "jugadores": [
         {
           "nickname": "cptkurtka023",
@@ -1165,7 +1165,7 @@
       "nombre": "Alliance",
       "pais": "Europa",
       "ranking": 28,
-      "logo": "assets/falcons.png",
+      "logo": "assets/alliance.png",
       "jugadores": [
         {
           "nickname": "twist",
@@ -1251,7 +1251,7 @@
       "nombre": "Wildcard",
       "pais": "Américas",
       "ranking": 30,
-      "logo": "assets/falcons.png",
+      "logo": "assets/wildcard.png",
       "jugadores": [
         {
           "nickname": "nEMANHA",

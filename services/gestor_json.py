@@ -77,5 +77,3 @@ class GestorJSON:
     def obtener_ranking_valve(self):
         return self.obtener_posiciones()['ranking_valve']
 
-    '''def obtener_tabla_final(self):
-        return self.obtener_posiciones()['tabla_final']'''

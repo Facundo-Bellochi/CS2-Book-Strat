@@ -8,7 +8,6 @@ class LoginDialog(wx.Dialog):
         self.SetClientSize(wx.Size(800,400))
         panel = wx.Panel(self)
         self.SetBackgroundColour(COLOR_FONDO)
-        #panel.SetBackgroundColour(COLOR_FONDO)
         
         fuente_labels = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
         fuente_botones = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
@@ -84,7 +83,6 @@ class LoginDialog(wx.Dialog):
             return
 
         self.lbl_error.SetLabel("")
-        # Acá iría la validación real contra el usuario guardado
         auth = Autentificador()
         resultado = auth.validar_login(usuario, contraseña)
         if resultado is not None:
